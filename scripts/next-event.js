@@ -53,7 +53,7 @@ const espnML = (c, side) => {
 };
 
 // Probabilidades del mercado de intercambio Kalshi (precio medio de "gana X", sin margen al normalizar la pelea)
-async function kalshiPrices() {
+export async function kalshiPrices() {
   const out = {};
   let cursor = '';
   for (let i = 0; i < 5; i++) {

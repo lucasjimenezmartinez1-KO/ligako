@@ -9,6 +9,7 @@ import { oddsProb } from './pricing.js';
 import { scoreFighter } from '../shared/scoring.js';
 import { expectedPoints, rawPrice } from './pricing.js';
 import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions } from './bonuses.js';
+import { substitute } from './substitute.js';
 import { loadNextEvent } from './next-event.js';
 import { recordsFor, espnRecords, norm as nrm } from './records.js';
 
@@ -86,8 +87,27 @@ async function syncCard(ev, fights, F, espnEv) {
   if (comps.length < 6) return;   // cartelera incompleta en ESPN: no tocamos nada
   const active = fights.filter((f) => f.status !== 'cancelled');
 
+  const cnames = (c) => c.competitors.map((x) => x.athlete?.displayName || '');
   for (const f of active) {
     const c = matchComp(comps, f, F);
+    if (c && f.manual) { f.manual = false; if (!DRY) await q(db.from('fights').update({ manual: false }).eq('id', f.id)); }
+    if (!c && f.manual) { log(`${F[f.a].name} vs ${F[f.b].name}: cambio hecho a mano, ESPN aún no lo tiene`); continue; }
+    // Sustituto: ESPN tiene a uno de los dos contra otro luchador que no está en ninguna pelea nuestra
+    const sub = !c && comps.find((x) => !isCancelled(x) && !cnames(x).some((n) => !n || /tba/i.test(n)) &&
+      [f.a, f.b].filter((id) => cnames(x).some((n) => strict(n, F[id].name))).length === 1 &&
+      cnames(x).filter((n) => !active.some((g) => [g.a, g.b].some((id) => strict(n, F[id].name)))).length === 1);
+    if (sub) {
+      const stay = [f.a, f.b].find((id) => cnames(sub).some((n) => strict(n, F[id].name)));
+      const out = stay === f.a ? f.b : f.a;
+      const inName = cnames(sub).find((n) => !strict(n, F[stay].name));
+      log(`Sustituto: ${inName} entra por ${F[out].name} contra ${F[stay].name}`);
+      if (!DRY) {
+        const nid = await substitute(db, f, out, inName, { log });
+        const nf = (await q(db.from('fighters').select('*').eq('id', nid)))[0]; if (nf) F[nid] = nf;
+        if (f.a === out) f.a = nid; else f.b = nid;
+      }
+      continue;
+    }
     if (!c || isCancelled(c)) {
       log(`Se cae ${F[f.a].name} vs ${F[f.b].name}: se devuelve el dinero`);
       await rpc('cancel_fight', { p_fight: f.id });
@@ -99,6 +119,8 @@ async function syncCard(ev, fights, F, espnEv) {
   let ord = Math.max(0, ...fights.map((f) => f.ord));
   for (const c of comps) {
     if (isCancelled(c) || fights.some((f) => matchComp([c], f, F))) continue;   // también las ya caídas: no se vuelven a añadir
+    // Con alguno de los dos ya en otra pelea nuestra (p. ej. un cambio hecho a mano que ESPN aún no tiene): no se añade
+    if (still.some((f) => [f.a, f.b].some((id) => cnames(c).some((n) => strict(n, F[id].name))))) continue;
     const names = c.competitors.map((x) => x.athlete?.displayName || '');
     if (names.some((n) => !n || /tba/i.test(n))) continue;
     // Buscar (o dar de alta) a los dos luchadores
