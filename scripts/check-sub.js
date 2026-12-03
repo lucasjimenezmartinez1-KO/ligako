@@ -1,0 +1,21 @@
+// Solo lectura: estado de la cartelera actual en la base de datos y en ESPN, y dueños de los luchadores indicados
+import { createClient } from '@supabase/supabase-js';
+const db = createClient('https://vizqrxhulaqzehtlnvpx.supabase.co', process.env.SUPABASE_SERVICE_KEY, { auth: { persistSession: false } });
+const log = (m) => console.log('::notice::' + m);
+const ev = (await db.from('events').select('*').neq('status', 'finished').order('starts_at').limit(1)).data[0];
+log(`Evento ${ev.id} ${ev.title} empieza ${ev.starts_at} mercado cierra ${ev.market_closes_at}`);
+const fights = (await db.from('fights').select('id,ord,slot,a,b,status,rounds,title,pa,prizes').eq('event_id', ev.id).order('ord')).data;
+log('Peleas: ' + fights.map((f) => `${f.id} ${f.slot} ${f.a} v ${f.b} ${f.status} r${f.rounds} pa${f.pa}`).join(' · '));
+const ids = (process.argv[2] || '').split(',').filter(Boolean);
+const names = Object.fromEntries((await db.from('profiles').select('id,username')).data.map((p) => [p.id, p.username]));
+const L = Object.fromEntries((await db.from('leagues').select('id,name')).data.map((l) => [l.id, l.name]));
+log('Ligas: ' + JSON.stringify((await db.from('league_events').select('league_id,started_at').eq('event_id', ev.id)).data.map((x) => [L[x.league_id], x.started_at])));
+const own = (await db.from('ownership').select('*').eq('event_id', ev.id).in('fighter_id', ids)).data;
+log('Dueños: ' + own.map((o) => `${L[o.league_id]} ${o.fighter_id} ${names[o.owner] || 'libre'} paid ${o.paid} value ${o.value} wave ${o.wave} opens ${o.opens_at} closes ${o.closes_at}`).join(' · '));
+const bids = (await db.from('bids').select('league_id,fighter_id,amount').eq('event_id', ev.id).in('fighter_id', ids)).data;
+log('Pujas: ' + bids.length);
+const f = (await db.from('fighters').select('id,name,rank,division').ilike('name', '%kopylov%')).data;
+log('Kopylov en fighters: ' + JSON.stringify(f));
+const day = new Date(ev.starts_at).toISOString().slice(0, 10).replace(/-/g, '');
+const d = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=${day}&_=${Date.now()}`)).json();
+for (const e of d.events || []) log(`ESPN ${e.id} ${e.name}: ` + (e.competitions || []).map((c) => c.competitors.map((x) => x.athlete?.displayName).join(' v ') + (c.status?.type?.name ? ' ' + c.status.type.name : '')).join(' · '));
