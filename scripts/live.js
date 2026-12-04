@@ -10,7 +10,7 @@ import { scoreFighter } from '../shared/scoring.js';
 import { expectedPoints, rawPrice } from './pricing.js';
 import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions } from './bonuses.js';
 import { substitute } from './substitute.js';
-import { loadNextEvent } from './next-event.js';
+import { loadNextEvent, DIV } from './next-event.js';
 import { recordsFor, espnRecords, norm as nrm } from './records.js';
 import { fetchWikiCard, saysOut } from './wiki-card.js';
 import { tmpdir } from 'node:os';
@@ -93,6 +93,7 @@ const isCancelled = (c) => /cancel|postpon/i.test(`${c.status?.type?.name || ''}
 async function syncCard(ev, fights, F, espnEv, recheck) {
   const comps = espnEv.competitions || [];
   if (comps.length < 6) return;   // cartelera incompleta en ESPN: no tocamos nada
+  let wikiCard;   // solo se lee si hace falta la división de una pelea nueva
   const active = fights.filter((f) => f.status !== 'cancelled');
 
   const cnames = (c) => c.competitors.map((x) => x.athlete?.displayName || '');
@@ -145,7 +146,15 @@ async function syncCard(ev, fights, F, espnEv, recheck) {
     }
     // División y parte de la cartelera: las de la pelea caída de uno de los dos, si la hay
     const prev = fights.find((f) => f.status === 'cancelled' && (ids.includes(f.a) || ids.includes(f.b)));
-    const division = prev?.division || ids.map((id) => F[id].division).find(Boolean);
+    // Si no: la de ESPN para esa pelea, la de Wikipedia o la que ya tenga uno de los dos
+    const divOf = (s) => DIV[String(s || '').toLowerCase().replace(/^women'?s /, 'w ').replace(/ bout$/, '').trim()] || DIV[String(s || '').toLowerCase().trim()] || null;
+    let division = prev?.division || divOf(c.type?.abbreviation) || divOf(c.type?.text);
+    if (!division) {
+      wikiCard ??= await fetchWikiCard([ev.wiki, ev.id < 1000 ? `UFC ${ev.id}` : null]).catch(() => null) || false;
+      const wb = wikiCard && wikiCard.bouts.find((b) => (b.a.some((n) => same(n, names[0])) && b.b.some((n) => same(n, names[1]))) || (b.a.some((n) => same(n, names[1])) && b.b.some((n) => same(n, names[0]))));
+      division = divOf(wb?.division);
+    }
+    division ||= ids.map((id) => F[id].division).find(Boolean);
     if (!division) { log(`Pelea nueva ${names.join(' vs ')}: no sé la división, se ignora`); continue; }
     for (const id of ids) if (F[id].isNew) {
       F[id].division = division; delete F[id].isNew;

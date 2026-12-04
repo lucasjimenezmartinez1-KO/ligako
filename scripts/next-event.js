@@ -13,7 +13,7 @@ import { cardStats } from './espn-stats.js';
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard';
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
 const slug = (s) => norm(s).replace(/ /g, '-');
-const DIV = { 'flyweight': 'mosca', 'bantamweight': 'gallo', 'featherweight': 'pluma', 'lightweight': 'ligero', 'welterweight': 'welter',
+export const DIV = { 'flyweight': 'mosca', 'bantamweight': 'gallo', 'featherweight': 'pluma', 'lightweight': 'ligero', 'welterweight': 'welter',
   'middleweight': 'medio', 'light heavyweight': 'semipesado', 'heavyweight': 'pesado', 'w strawweight': 'pajaf', 'w flyweight': 'moscaf',
   'w bantamweight': 'gallof', "women's strawweight": 'pajaf', "women's flyweight": 'moscaf', "women's bantamweight": 'gallof' };
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
