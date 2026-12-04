@@ -7,8 +7,9 @@ on:
     - cron: '*/5 0-7 * * 0'
     # Domingo: bonos de la noche y cierre del evento
     - cron: '20 8-23 * * 0'
-    # Entre semana: cierre de mercados y cambios de cartelera cada 3 horas
-    - cron: '40 */3 * * *'
+    # El resto del tiempo, cada 15 minutos: cambios de cartelera, probabilidades, récords y siguiente cartelera
+    # (los cierres de etapa y de mercado los hace la propia base de datos cada minuto: migración 035)
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       force:
