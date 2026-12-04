@@ -133,6 +133,13 @@ Notificaciones push cuando te hacen un clausulazo, te recuperan un luchador con 
 
 App real en construcción para el evento 333 (24 oct 2026). El prototipo antiguo está en la carpeta local del usuario (`prototipo/index.html`).
 
+## Cómo trabaja Claude con este repo
+
+- Los scripts que tocan la base de datos se ejecutan en GitHub Actions (los secretos solo están allí). Para lanzar un workflow y ver su resultado: `bash scripts/gha.sh <workflow>.yml '<inputs en JSON>'` (necesita `gh` con acceso al repo).
+- Consultas y cambios puntuales: workflow de pruebas `test-records.yml` con `{"script":"<archivo>.js","names":"<argumento>"}` (p. ej. `check-sub.js`, `live-status.js`, `replace-fighter.js`).
+- Nunca pedir ni aceptar en el chat la contraseña de la base de datos, la `service_role` ni la `sb_secret_…`.
+- Commits con el autor del dueño del repo (si no, Vercel no despliega).
+
 ## Técnica (app real)
 
 - **Frontend:** Vite + React (JS), PWA instalable (`public/manifest.webmanifest`). Pantallas en `src/screens/`. Estilo oscuro con esquina roja/azul y dorado (`src/styles.css`).
