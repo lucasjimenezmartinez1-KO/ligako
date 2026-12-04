@@ -19,8 +19,10 @@ const log = (m) => console.log(process.env.GITHUB_ACTIONS ? '::notice::' + m : m
 const UA = { 'User-Agent': 'LigaKO/1.0 (fantasy MMA entre amigos; https://github.com/lucasjimenezmartinez1-KO/ligako)' };
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MMA_WORDS = /\b(mma|ufc|mixed martial|martial art|fighter|fight night|kickbox|jiu jitsu|bjj|wrestl|boxing|boxer|judo|grappl|octagon|bellator|pfl|sambo|muay thai|cage)\b/;
+// Solo palabras propias de las MMA: con "boxing", "judo" o "wrestling" salían boxeadores y judokas que se llaman igual
+const MMA_WORDS = /\b(mma|ufc|mixed martial|octagon|bellator|pfl|fight night|cage warriors|lfa|ksw|one championship)\b/;
 const TWO_PEOPLE = /\b(vs|versus|and|with|y|e|und|contre|face ?off)\b/;
+const twoPeople = (title) => /&/.test(title) || TWO_PEOPLE.test(norm(String(title).replace(/\.[a-z]+$/i, '')));   // "Jake Matthews & Jon Jones"
 const OK_LICENSE = (l) => /^(cc[ -]by(-sa)?[ -]?[\d.]*|cc0|public domain|pd)/i.test(l || '') && !/nc|nd/i.test(l || '');
 const strip = (h) => String(h || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -39,6 +41,8 @@ const api = (host, params) => getJson(`https://${host}/w/api.php?` + new URLSear
 const BLOCK_FILE = new URL('../data/photo-blocklist.json', import.meta.url);
 const blocklist = fs.existsSync(BLOCK_FILE) ? JSON.parse(fs.readFileSync(BLOCK_FILE, 'utf8')) : {};
 const blockKey = (s) => decodeURIComponent(String(s || '')).replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, '').replace(/_/g, ' ').replace(/^File%3A/i, 'File:').trim();
+// "nocard": la foto vale para el avatar pequeño, pero en grande se ve el logo de la promotora: sin carta ni portada
+const noCard = (id) => blocklist[id] === 'nocard';
 const blocked = (id, src) => blocklist[id] === '*' || (Array.isArray(blocklist[id]) && blocklist[id].some((b) => blockKey(b) === blockKey(src)));
 const saveBlocklist = () => fs.writeFileSync(BLOCK_FILE, JSON.stringify(blocklist, null, 2) + '\n');
 
@@ -58,9 +62,10 @@ const commonsCredit = (f) => {
 // Archivo válido: licencia comercial, imagen de tamaño suficiente. strict = además nombre completo en el archivo y palabras de MMA.
 function usable(f, name, { strict }) {
   const md = f.extmetadata || {};
-  if (!OK_LICENSE(md.LicenseShortName?.value) || !/jpe?g|png|webp/.test(f.mime) || f.width < 250 || f.height < 250) return null;
+  if (!OK_LICENSE(md.LicenseShortName?.value) || !/jpe?g|png|webp/.test(f.mime) || f.width < 250 || f.height < 250 || twoPeople(f.title)) return null;
   if (strict) {
-    if (!norm(f.title).includes(norm(name))) return null;
+    // Nombre completo en el archivo; los de una sola palabra ("Mizuki") son demasiado ambiguos
+    if (norm(name).split(' ').length < 2 || !norm(f.title).includes(norm(name))) return null;
     const about = norm([md.ImageDescription?.value, md.Categories?.value, md.ObjectName?.value, f.title].map(strip).join(' '));
     if (!MMA_WORDS.test(about)) return null;
   }
@@ -68,7 +73,7 @@ function usable(f, name, { strict }) {
 }
 // De varios archivos de la persona, el mejor: con su apellido en el nombre, sin otra persona, vertical y grande
 function pickBest(files, names, id) {
-  const surnames = names.map((n) => norm(n).split(' ').pop()).filter((s) => s.length > 2);
+  const surnames = [norm(names[0]).split(' ').pop()].filter((s) => s.length > 2);   // el apellido con el que la tenemos
   const score = (f) => {
     const t = norm(f.title.replace(/\.[a-z]+$/i, ''));
     return (surnames.some((s) => t.includes(s)) ? 4 : 0) + (TWO_PEOPLE.test(t) ? -5 : 0) + (f.height >= f.width * 0.9 ? 2 : 0) + (/cropped/i.test(f.title) ? 1 : 0) + Math.min(f.width, 1500) / 1500;
@@ -87,7 +92,9 @@ async function wikidataPerson(name) {
   const names = (e) => [...Object.values(e.labels || {}).map((l) => l.value), ...Object.values(e.aliases || {}).flat().map((a) => a.value)];
   const n = norm(name), last = n.split(' ').pop();
   // Mismo nombre (etiqueta o alias en cualquier idioma); si no, un único resultado con el mismo apellido
-  const e = ents.find((x) => names(x).some((v) => norm(v) === n)) || (ents.length === 1 && names(ents[0]).some((v) => norm(v).split(' ').pop() === last) ? ents[0] : null);
+  // Su nombre principal tiene que llevar el mismo apellido: un alias no basta ("Gabriel Santos" es alias de Gabriel Gonzaga)
+  const cands = ents.filter((x) => Object.values(x.labels || {}).some((l) => norm(l.value).split(' ').pop() === last));
+  const e = cands.find((x) => names(x).some((v) => norm(v) === n)) || (cands.length === 1 ? cands[0] : null);
   if (!e) return null;
   const claim = (p) => (e.claims?.[p] || []).filter((c) => c.rank !== 'deprecated').map((c) => c.mainsnak?.datavalue?.value).filter(Boolean);
   return { q: e.id, names: [name, ...names(e)], image: claim('P18'), category: claim('P373')[0] || null };
@@ -101,7 +108,7 @@ async function openverse(name, id) {
   for (const x of d?.results || []) {
     if (/wikimedia/i.test(x.source || '') || blocked(id, x.foreign_landing_url)) continue;   // Commons ya se ha mirado
     const title = norm(x.title), tags = norm((x.tags || []).map((t) => t.name).join(' '));
-    if (!title.includes(norm(name)) || TWO_PEOPLE.test(title) || !MMA_WORDS.test(title + ' ' + tags)) continue;
+    if (norm(name).split(' ').length < 2 || !title.includes(norm(name)) || twoPeople(x.title || '') || !MMA_WORDS.test(title + ' ' + tags)) continue;
     if ((x.width && x.width < 250) || (x.height && x.height < 250) || !/^(by|by-sa|cc0|pdm)$/.test(x.license)) continue;
     const lic = x.license === 'pdm' ? 'Dominio público' : x.license === 'cc0' ? 'CC0' : `CC ${x.license.toUpperCase()} ${x.license_version || ''}`.trim();
     return { url: x.url, credit: `${strip(x.creator) || 'Autor desconocido'} · ${lic} · ${x.foreign_landing_url}`, src: x.foreign_landing_url, from: `Openverse (${x.source})` };
@@ -186,6 +193,7 @@ if (process.env.FORCE) {
     await writeImages(id, buf, { avatar: true, card: true, hero: fs.existsSync(`public/hero/${id}.jpg`) || process.env.HERO?.split(',').includes(id) });
     await db.from('fighters').update({ photo: `/fighters/${id}.webp`, photo_credit: commonsCredit(f) }).eq('id', id);
     if (Array.isArray(blocklist[id])) { blocklist[id] = blocklist[id].filter((b) => blockKey(b) !== blockKey(f.title)); saveBlocklist(); }
+    if (noCard(id)) { delete blocklist[id]; saveBlocklist(); }   // foto puesta a mano (con recorte): ya puede tener carta
     log(`${id}: foto puesta (${f.title})`);
   }
   process.exit(0);
@@ -199,7 +207,7 @@ if (process.env.REJECT) {
     const r = rows.find((x) => x.id === id);
     if (!r) { log(`${id}: no existe`); continue; }
     const src = String(r.photo_credit || '').split(' · ').pop();
-    if (src) { blocklist[id] = blocklist[id] === '*' ? '*' : [...new Set([...(blocklist[id] || []), blockKey(src)])]; }
+    if (src) { blocklist[id] = blocklist[id] === '*' ? '*' : [...new Set([...(Array.isArray(blocklist[id]) ? blocklist[id] : []), blockKey(src)])]; }
     for (const p of [`public/fighters/${id}.webp`, `public/cards/${id}.jpg`, `public/hero/${id}.jpg`]) fs.rmSync(p, { force: true });
     await db.from('fighters').update({ photo: null, photo_credit: null }).eq('id', id);
     log(`${r.name}: foto quitada${src ? ` (${blockKey(src)} no se volverá a usar)` : ''}`);
@@ -214,7 +222,7 @@ const mainIds = fights.filter((f) => f.ord === Math.min(...fights.map((x) => x.o
 const cardIds = new Set(fights.flatMap((f) => [f.a, f.b]));
 const all = (await db.from('fighters').select('id,name,photo,photo_credit,rank')).data || [];
 const only = process.env.ONLY ? process.env.ONLY.split(',').map((s) => s.trim()) : null;
-const needs = (f) => !f.photo || !fs.existsSync(`public/fighters/${f.id}.webp`) || !fs.existsSync(`public/cards/${f.id}.jpg`) || (mainIds.includes(f.id) && !fs.existsSync(`public/hero/${f.id}.jpg`));
+const needs = (f) => !f.photo || !fs.existsSync(`public/fighters/${f.id}.webp`) || (!noCard(f.id) && (!fs.existsSync(`public/cards/${f.id}.jpg`) || (mainIds.includes(f.id) && !fs.existsSync(`public/hero/${f.id}.jpg`))));
 const missing = all.filter((f) => (!only || only.includes(f.id)) && blocklist[f.id] !== '*' && needs(f))
   // Primero los de la cartelera actual, después los clasificados y el resto (en orden distinto cada vez, por si se corta)
   .map((f) => ({ f, k: (cardIds.has(f.id) ? 0 : f.rank != null ? 1 : 2) + Math.random() * 0.5 }))
@@ -231,9 +239,9 @@ for (const f of missing) {
   if (!buf) { notFound.push(f.name); continue; }
   // Nunca se sobrescribe una carta o portada que ya existe (algunas están retocadas a mano: logos tapados)
   // Avatar, carta y portada siempre de la foto del crédito: si la carta sale de otra foto, se cambian también avatar y crédito
-  const newCard = !fs.existsSync(`public/cards/${f.id}.jpg`);
+  const newCard = !noCard(f.id) && !fs.existsSync(`public/cards/${f.id}.jpg`);
   const newAvatar = !f.photo || !fs.existsSync(`public/fighters/${f.id}.webp`) || (newCard && !p.same);
-  const newHero = mainIds.includes(f.id) && !fs.existsSync(`public/hero/${f.id}.jpg`) && (p.same || newCard);
+  const newHero = !noCard(f.id) && mainIds.includes(f.id) && !fs.existsSync(`public/hero/${f.id}.jpg`) && (p.same || newCard);
   if (!newAvatar && !newCard && !newHero) { notFound.push(f.name); continue; }
   try {
     await writeImages(f.id, buf, { avatar: newAvatar, card: newCard, hero: newHero });
