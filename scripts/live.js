@@ -12,6 +12,14 @@ import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions } f
 import { substitute } from './substitute.js';
 import { loadNextEvent } from './next-event.js';
 import { recordsFor, espnRecords, norm as nrm } from './records.js';
+import { fetchWikiCard, saysOut } from './wiki-card.js';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// Estado entre lecturas de la misma ejecución continua (el workflow repite live.js cada minuto en el mismo equipo)
+const STATE_DIR = process.env.STATE_DIR || tmpdir();
+const readState = (name) => { try { return JSON.parse(readFileSync(join(STATE_DIR, name), 'utf8')); } catch { return {}; } };
+const writeState = (name, v) => { try { writeFileSync(join(STATE_DIR, name), JSON.stringify(v)); } catch { /* sin estado */ } };
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://vizqrxhulaqzehtlnvpx.supabase.co';
 const { SUPABASE_SERVICE_KEY } = process.env;
@@ -82,7 +90,7 @@ const matchComp = (comps, f, F) => comps.find((c) => {
 const isCancelled = (c) => /cancel|postpon/i.test(`${c.status?.type?.name || ''} ${c.status?.type?.description || ''}`);
 
 // ───────────── Cambios de cartelera (antes del evento) ─────────────
-async function syncCard(ev, fights, F, espnEv) {
+async function syncCard(ev, fights, F, espnEv, recheck) {
   const comps = espnEv.competitions || [];
   if (comps.length < 6) return;   // cartelera incompleta en ESPN: no tocamos nada
   const active = fights.filter((f) => f.status !== 'cancelled');
@@ -109,6 +117,8 @@ async function syncCard(ev, fights, F, espnEv) {
       continue;
     }
     if (!c || isCancelled(c)) {
+      // Se lee de nuevo antes de anularla: una respuesta incompleta de ESPN no debe tumbar una pelea
+      if (!c && recheck) { const fresh = await recheck(); if (!fresh || matchComp(fresh, f, F)) { log(`${F[f.a].name} vs ${F[f.b].name}: ESPN no la tenía en una lectura, pero sí en la siguiente`); continue; } }
       log(`Se cae ${F[f.a].name} vs ${F[f.b].name}: se devuelve el dinero`);
       await rpc('cancel_fight', { p_fight: f.id });
       f.status = 'cancelled';
@@ -154,6 +164,62 @@ async function syncCard(ev, fights, F, espnEv) {
     }
     fights.push(nf);
   }
+}
+
+// ───────────── Cambios de cartelera según Wikipedia (suele ir por delante de ESPN) ─────────────
+// Solo peleas que aún no se han disputado. Para no fiarse de un error o un vandalismo, hace falta todo esto:
+// - el cartel de Wikipedia tiene al menos 6 peleas y coincide con al menos el 60 % de las nuestras (es el artículo bueno);
+// - la pelea ya no está y el artículo dice que el luchador se ha caído (frase con su nombre y "withdrew", "scrapped"…);
+// - lo mismo durante 3 minutos seguidos (WIKI_CONFIRM_MIN), en lecturas distintas.
+const WIKI_CONFIRM_MS = Number(process.env.WIKI_CONFIRM_MIN || 3) * 60e3;
+async function syncWiki(ev, fights, F) {
+  const todo = fights.filter((f) => f.status === 'scheduled' && !f.manual);
+  if (!todo.length) return;
+  const card = await fetchWikiCard([ev.wiki, ev.id < 1000 ? `UFC ${ev.id}` : null]).catch(() => null);
+  if (!card || card.bouts.length < 6) return;
+  const active = fights.filter((f) => f.status !== 'cancelled');
+  const has = (names, id) => names.some((n) => same(n, F[id].name));
+  const inBout = (b, f) => (has(b.a, f.a) && has(b.b, f.b)) || (has(b.a, f.b) && has(b.b, f.a));
+  const anywhere = (id) => card.bouts.some((b) => has(b.a, id) || has(b.b, id));
+  const ok = active.filter((f) => card.bouts.some((b) => inBout(b, f))).length;
+  if (ok < Math.max(4, active.length * 0.6)) { console.log(`Wikipedia (${card.title}): solo coinciden ${ok} de ${active.length} peleas, no se usa`); return; }
+
+  const pending = readState('wiki-pending.json'), seen = {};
+  const confirmed = (key) => { seen[key] = pending[key] || Date.now(); return Date.now() - seen[key] >= WIKI_CONFIRM_MS; };
+  for (const f of todo) {
+    if (card.bouts.some((b) => inBout(b, f))) continue;
+    // Sustituto: uno de los dos sigue, contra alguien que no está en ninguna de nuestras peleas, y el otro ya no sale en el cartel
+    const subs = card.bouts.map((b) => {
+      const stayA = has(b.a, f.a) || has(b.b, f.a), stayB = has(b.a, f.b) || has(b.b, f.b);
+      if (stayA === stayB) return null;
+      const stay = stayA ? f.a : f.b, out = stayA ? f.b : f.a;
+      const other = has(b.a, stay) ? b.b : b.a;
+      if (active.some((g) => [g.a, g.b].some((id) => has(other, id)))) return null;
+      return { stay, out, other };
+    }).filter(Boolean);
+    if (subs.length === 1) {
+      const { stay, out, other } = subs[0];
+      if (anywhere(out) || !saysOut(card.sentences, F[out].name, norm)) continue;
+      const known = Object.values(F).find((x) => other.some((n) => strict(n, x.name)));
+      const inName = known?.name || other[0];
+      if (!confirmed(`sub:${f.id}:${norm(inName)}`)) { log(`Wikipedia: ${inName} sustituiría a ${F[out].name} contra ${F[stay].name} (esperando confirmación)`); continue; }
+      log(`Sustituto (Wikipedia): ${inName} entra por ${F[out].name} contra ${F[stay].name}`);
+      if (!DRY) {
+        const nid = await substitute(db, f, out, inName, { log });
+        const nf = (await q(db.from('fighters').select('*').eq('id', nid)))[0]; if (nf) F[nid] = nf;
+        if (f.a === out) f.a = nid; else f.b = nid;
+      }
+      continue;
+    }
+    // Pelea caída: ninguno de los dos sigue en el cartel y el artículo dice que se ha caído
+    if (subs.length || anywhere(f.a) || anywhere(f.b)) continue;   // casos raros (cambio de rivales): se espera a ESPN
+    if (!saysOut(card.sentences, F[f.a].name, norm) && !saysOut(card.sentences, F[f.b].name, norm)) continue;
+    if (!confirmed(`cancel:${f.id}`)) { log(`Wikipedia: se caería ${F[f.a].name} vs ${F[f.b].name} (esperando confirmación)`); continue; }
+    log(`Se cae ${F[f.a].name} vs ${F[f.b].name} (Wikipedia): se devuelve el dinero`);
+    await rpc('cancel_fight', { p_fight: f.id });
+    f.status = 'cancelled';
+  }
+  writeState('wiki-pending.json', seen);
 }
 
 // ───────────── Récords (una vez al día antes del evento) ─────────────
@@ -212,14 +278,19 @@ async function main() {
     return;
   }
   const start = new Date(ev.starts_at).getTime();
-  // Fuera del directo (de 6 h antes a 10 h después del inicio) el workflow no repite la lectura cada minuto.
-  // Así cualquier lectura programada del día del evento ya se queda esperando y leyendo, aunque GitHub retrase o se salte las siguientes.
-  if (process.env.LOOP_FLAG && !(Date.now() >= start - 6 * 3600e3 && Date.now() < start + 10 * 3600e3)) writeFileSync(process.env.LOOP_FLAG, '1');
+  // Semana del evento (de 3 días antes a 10 h después del inicio): el workflow repite la lectura cada minuto, para ver al momento
+  // las peleas que se caen a última hora y los resultados. Fuera de ella, una lectura cada 15 minutos.
+  // Así cualquier lectura programada de esos días ya se queda leyendo, aunque GitHub retrase o se salte las siguientes.
+  const LOOP_FROM = Number(process.env.LOOP_FROM_HOURS || 72) * 3600e3;
+  if (process.env.LOOP_FLAG && !(Date.now() >= start - LOOP_FROM && Date.now() < start + 10 * 3600e3)) writeFileSync(process.env.LOOP_FLAG, '1');
   if (Date.now() < start - 8 * 864e5) { log(`Evento ${ev.id}: falta más de una semana`); return; }
 
   const fights = await q(db.from('fights').select('*').eq('event_id', ev.id).order('ord'));
   // Antes de que empiece ningún mercado: si alguna pelea aún no tiene probabilidad del mercado, se reintenta (Kalshi abre unos 6 días antes)
-  if (!DRY && Date.now() < new Date(ev.market_closes_at).getTime() && fights.some((f) => f.status !== 'cancelled' && f.pa == null)) {
+  // (como mucho cada 15 minutos: en la semana del evento live.js se repite cada minuto y recalcular precios es pesado)
+  const st = readState('odds.json');
+  if (!DRY && Date.now() < new Date(ev.market_closes_at).getTime() && fights.some((f) => f.status !== 'cancelled' && f.pa == null) && !(Date.now() - (st.at || 0) < 15 * 60e3)) {
+    writeState('odds.json', { at: Date.now() });
     const started = (await q(db.from('league_events').select('started_at').eq('event_id', ev.id))).some((x) => x.started_at);
     if (!started) await loadNextEvent(db, { log, day: ymd(new Date(ev.starts_at)) }).catch((e) => log('No se pudieron refrescar las probabilidades: ' + e.message));
   }
@@ -245,12 +316,23 @@ async function main() {
   const espnEv = (board.events || []).find((e) => (ev.espn_id && String(e.id) === String(ev.espn_id)) || (ev.id < 1000 && new RegExp(`\\b${ev.id}\\b`).test(e.name))) ||
     (board.events || []).find((e) => (e.competitions || []).length >= 5);
   if (!espnEv) { log('ESPN no tiene el evento todavía'); return; }
+  // Segunda lectura de ESPN (unos segundos después) para confirmar una pelea que ha desaparecido
+  let fresh;
+  const recheck = async () => {
+    if (fresh === undefined) {
+      await new Promise((z) => setTimeout(z, 8000));
+      const b = await get(`${SITE}?dates=${day}`).catch(() => null);
+      fresh = (b?.events || []).find((e) => String(e.id) === String(espnEv.id))?.competitions || null;
+    }
+    return fresh;
+  };
 
   if (Date.now() < start) {
-    await syncCard(ev, fights, F, espnEv);
+    await syncCard(ev, fights, F, espnEv, recheck);
+    await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));
     await syncRecords(fights, F, espnEv);
-    if (process.env.FORCE !== '1' && Date.now() < start - 30 * 60e3) { log(`Evento ${ev.id}: cartelera revisada, aún no ha empezado`); return; }
-  }
+    if (process.env.FORCE !== '1' && Date.now() < start - 30 * 60e3) { console.log(`Evento ${ev.id}: cartelera revisada, aún no ha empezado`); return; }
+  } else await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));   // peleas que se caen con el evento empezado
 
   const anyDone = (espnEv.competitions || []).some((c) => c.status?.type?.completed);
   if (anyDone) await syncBonuses(ev, fights, F, espnEv, extrasRows);
@@ -263,7 +345,8 @@ async function main() {
   for (const f of fights.filter((x) => x.status !== 'cancelled')) {
     const comp = matchComp(espnEv.competitions, f, F);
     if (!comp || isCancelled(comp)) {
-      // Pelea que desaparece o se cancela el mismo día: se anula y se devuelve el dinero
+      // Pelea que desaparece o se cancela el mismo día: se anula y se devuelve el dinero (si desaparece, tras confirmarlo con otra lectura)
+      if (Date.now() > start && !comp) { const again = await recheck(); if (!again || matchComp(again, f, F)) continue; }
       if (Date.now() > start) { log(`Se cae ${F[f.a].name} vs ${F[f.b].name} durante el evento`); await rpc('cancel_fight', { p_fight: f.id }); f.status = 'cancelled'; }
       continue;
     }

@@ -46,9 +46,15 @@ jobs:
       - run: npm ci --omit=dev
       - name: Leer resultados (durante el evento, cada minuto)
         run: |
-          rm -f /tmp/notlive; ok=0
-          # Programado: durante el evento sigue leyendo cada minuto hasta 340 min (fuera del evento termina enseguida)
+          rm -f /tmp/notlive; ok=0; mkdir -p /tmp/ligako-state
+          # Programado: en la semana del evento (3 días antes hasta el final) sigue leyendo cada minuto hasta 340 min
+          # (peleas caídas y sustitutos al momento, con ESPN y Wikipedia); fuera de ella termina enseguida
           n=340; [ -n "${{ github.event.inputs.minutes }}" ] && n=${{ github.event.inputs.minutes }}
+          # Si ya hay una lectura continua (relevo) en marcha, la programada hace una sola lectura para no ir dos a la vez
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            others=$(gh api "repos/${{ github.repository }}/actions/workflows/live.yml/runs?status=in_progress&event=workflow_dispatch&per_page=20" --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length" || echo 0)
+            [ "$others" != "0" ] && n=0 && echo "Ya hay una lectura continua en marcha: solo una lectura"
+          fi
           end=$(( $(date +%s) + n * 60 ))
           while :; do
             if timeout 150 node scripts/live.js; then ok=1; fi
@@ -64,7 +70,9 @@ jobs:
           FORCE: ${{ github.event.inputs.force }}
           DRY: ${{ github.event.inputs.dry }}
           LOOP_FLAG: /tmp/notlive
+          STATE_DIR: /tmp/ligako-state
           NEW_EVENT_FLAG: /tmp/new_event
+          GH_TOKEN: ${{ github.token }}
       - name: Relevo (si el evento sigue en marcha, lanza otra lectura continua)
         if: always()
         env:
