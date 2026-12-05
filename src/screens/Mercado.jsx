@@ -93,6 +93,8 @@ export default function Mercado(c) {
   }
 
   const started = ph === 'live' || ph === 'finished';
+  // Libres que aún se pueden fichar: sin dueño y con su pelea sin empezar
+  const freeNow = rows.filter((o) => !o.owner && fightOf(o.fighter_id)?.status === 'scheduled');
   // Día del evento: franja de clausulazos sin escudo, mini mercado de libres y cierre
   const tms = (x) => (x ? new Date(x).getTime() : null);
   const hm = (x) => new Date(x).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
@@ -116,7 +118,7 @@ export default function Mercado(c) {
         </div>
         <p className="xs muted">
           {ph === 'market' ? 'Pujas secretas: nadie ve cuánto pujan los demás, solo cuántos han pujado. Al cerrar cada etapa gana la puja más alta.'
-            : started ? 'El evento ya ha empezado. El mercado vuelve a abrirse con la cartelera del siguiente evento.'
+            : started ? 'El evento ya ha empezado. Aún puedes fichar libres hasta que empiece su pelea, a su valor.'
             : 'Las pujas ya se han resuelto. Hasta que empiece el evento aún puedes pagar la cláusula de un luchador de otro mánager.'}
         </p>
         {!started && ph === 'locked' && c.ev.no_shield_from && (
@@ -124,7 +126,7 @@ export default function Mercado(c) {
             <div className={!noShield ? 'now' : ''}><b>Hasta {hm(c.ev.no_shield_from)}</b><span>Cláusulas con escudo y libres</span></div>
             <div className={noShield && !clausesClosed ? 'now hot' : ''}><b>{hm(c.ev.no_shield_from)}–{hm(c.ev.clauses_until)}</b><span>⚡ Clausulazos sin escudos</span></div>
             <div className={clausesClosed ? 'now' : ''}><b>{hm(c.ev.free_from)}–{hm(c.ev.starts_at)}</b><span>Mini mercado: fichar libres</span></div>
-            <div><b>{hm(c.ev.starts_at)}</b><span>Empiezan las peleas. Todo cerrado</span></div>
+            <div><b>{hm(c.ev.starts_at)}</b><span>Empiezan las peleas. Libres hasta su pelea</span></div>
           </div>
         )}
       </section>
@@ -138,11 +140,11 @@ export default function Mercado(c) {
 
       <Revenge c={c} />
       {tab === 'libres' && ph === 'market' && marketStarted(c) && <WaveResults c={c} />}
-      {tab === 'libres' && ph === 'market' && !marketStarted(c) ? <WaitingRoom c={c} /> : tab === 'libres' && (ph === 'locked' ? (
-        rows.filter((o) => !o.owner).length === 0 ? <section className="card"><p className="muted small">No quedan luchadores libres.</p></section> : <>
-          <section className="card tight"><div className="eyebrow gold">Libres del sábado</div><p className="small muted" style={{ margin: 0, lineHeight: 1.45 }}>Los que nadie fichó se pueden fichar ahora a su valor, sin pujas. El primero que lo pide se lo lleva.</p></section>
+      {tab === 'libres' && ph === 'market' && !marketStarted(c) ? <WaitingRoom c={c} /> : tab === 'libres' && (ph === 'locked' || (ph === 'live' && c.le?.started_at) ? (
+        freeNow.length === 0 ? <section className="card"><p className="muted small">{ph === 'live' ? 'No quedan libres por pelear.' : 'No quedan luchadores libres.'}</p></section> : <>
+          <section className="card tight"><div className="eyebrow gold">Libres del sábado</div><p className="small muted" style={{ margin: 0, lineHeight: 1.45 }}>Los que nadie fichó se pueden fichar a su valor, sin pujas, hasta que empiece su pelea. El primero que lo pide se lo lleva.</p></section>
           <section className="cards-grid">
-            {rows.filter((o) => !o.owner).sort((a, b) => b.value - a.value).map((o) => (
+            {freeNow.sort((a, b) => b.value - a.value).map((o) => (
               <FighterCard key={o.fighter_id} f={c.F[o.fighter_id]} fight={fightOf(o.fighter_id)} opp={oppOf(c, o.fighter_id)} value={o.value} exp={c.exp[o.fighter_id]}
                 onClick={() => { setSel(o.fighter_id); setErr({}); }}
                 extra={<button type="button" className={`fc-btn ${armed === o.fighter_id ? 'on' : ''}`} disabled={freeWait || busy === o.fighter_id || team.length >= max || (s?.money || 0) < o.value}
