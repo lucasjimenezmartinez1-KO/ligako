@@ -5,7 +5,7 @@
 // Variables: SUPABASE_SERVICE_KEY (obligatoria), SUPABASE_URL. Opcional: EVENT_ID, FORCE=1, DRY=1.
 import { createClient } from '@supabase/supabase-js';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { oddsProb } from './pricing.js';
+import { oddsProb, fightPrizes } from './pricing.js';
 import { scoreFighter } from '../shared/scoring.js';
 import { expectedPoints, rawPrice } from './pricing.js';
 import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions } from './bonuses.js';
@@ -161,10 +161,12 @@ async function syncCard(ev, fights, F, espnEv, recheck) {
       if (!DRY) await q(db.from('fighters').upsert({ id, name: F[id].name, division, rank: 16, nr: true }));
     }
     ord += 1;
-    const nf = { id: `${ev.id}-${String(ord).padStart(2, '0')}`, event_id: ev.id, ord, slot: prev?.slot || 'Preliminares',
+    // Parte de la cartelera: la de su bloque de horario en ESPN; si ESPN no lo deja claro, la de la pelea caída
+    const nf = { id: `${ev.id}-${String(ord).padStart(2, '0')}`, event_id: ev.id, ord, slot: espnSlot(c, comps) || prev?.slot || 'Preliminares',
       a: ids[0], b: ids[1], division, title: false, rounds: 3 };
     const rank = Object.fromEntries(Object.values(F).map((x) => [x.id, x.rank]));
     const exp = expectedPoints([{ ...nf, pA: 0.5 }], rank);
+    nf.prizes = fightPrizes({ ...nf, pA: 0.5 });   // premios de las predicciones (por si es de la cartelera principal)
     log(`Pelea nueva: ${names.join(' vs ')} (${nf.slot}). Sale al mercado`);
     if (!DRY) {
       await q(db.from('fights').upsert(nf));
@@ -172,6 +174,47 @@ async function syncCard(ev, fights, F, espnEv, recheck) {
       await rpc('add_fight_to_markets', { p_fight: nf.id });
     }
     fights.push(nf);
+  }
+}
+
+// ───────────── Parte de la cartelera y orden según ESPN ─────────────
+// ESPN agrupa las peleas por la hora de inicio de cada parte: la última hora es la cartelera principal,
+// la primera (si hay tres) las primeras preliminares y el resto las preliminares. El orden de ESPN va de la primera pelea a la estelar.
+const MAIN_SLOTS = ['Estelar', 'Coestelar', 'Cartelera principal'];
+function espnSlot(c, comps) {
+  const live = comps.filter((x) => !isCancelled(x));
+  if (live.length < 6) return null;
+  const times = [...new Set(live.map((x) => x.date))].sort();
+  if (times.length < 2) return null;   // todas a la misma hora: ESPN no lo dice
+  const i = times.indexOf(c.date);
+  if (i < 0) return null;
+  if (i === times.length - 1) return 'Cartelera principal';
+  return times.length >= 3 && i === 0 ? 'Primeras preliminares' : 'Preliminares';
+}
+async function syncSlots(ev, fights, F, espnEv) {
+  const comps = (espnEv.competitions || []).filter((c) => !isCancelled(c));
+  if (comps.length < 6) return;
+  const rank = Object.fromEntries(Object.values(F).map((x) => [x.id, x.rank]));
+  for (const f of fights) {
+    if (f.status !== 'scheduled') continue;
+    const c = matchComp(comps, f, F);
+    if (!c) continue;
+    const ch = {};
+    const want = espnSlot(c, comps);
+    // La estelar y la coestelar no se tocan; el resto se mueve a su parte
+    if (want && f.slot !== want && !(want === 'Cartelera principal' && MAIN_SLOTS.includes(f.slot)) && !['Estelar', 'Coestelar'].includes(f.slot)) ch.slot = want;
+    const ord = comps.length - comps.indexOf(c);
+    if (f.ord !== ord) ch.ord = ord;
+    if (!Object.keys(ch).length) continue;
+    if (ch.slot) {
+      const nf = { ...f, ...ch, pA: f.pa ?? 0.5 };
+      ch.prizes = fightPrizes(nf);
+      const exp = expectedPoints([nf], rank);
+      log(`${F[f.a].name} vs ${F[f.b].name}: pasa de ${f.slot} a ${ch.slot} (como en ESPN)`);
+      if (!DRY) await q(db.from('event_fighters').upsert([f.a, f.b].map((id) => ({ event_id: ev.id, fighter_id: id, exp: +exp[id].toFixed(1), raw: +rawPrice(exp[id], rank[id]).toFixed(3) }))));
+    }
+    if (!DRY) await q(db.from('fights').update(ch).eq('id', f.id));
+    Object.assign(f, ch);
   }
 }
 
@@ -338,10 +381,14 @@ async function main() {
 
   if (Date.now() < start) {
     await syncCard(ev, fights, F, espnEv, recheck);
+    await syncSlots(ev, fights, F, espnEv).catch((e) => log('Partes de la cartelera: ' + e.message));
     await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));
     await syncRecords(fights, F, espnEv);
     if (process.env.FORCE !== '1' && Date.now() < start - 30 * 60e3) { console.log(`Evento ${ev.id}: cartelera revisada, aún no ha empezado`); return; }
-  } else await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));   // peleas que se caen con el evento empezado
+  } else {
+    await syncSlots(ev, fights, F, espnEv).catch((e) => log('Partes de la cartelera: ' + e.message));   // solo peleas sin empezar
+    await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));   // peleas que se caen con el evento empezado
+  }
 
   const anyDone = (espnEv.competitions || []).some((c) => c.status?.type?.completed);
   if (anyDone) await syncBonuses(ev, fights, F, espnEv, extrasRows);
