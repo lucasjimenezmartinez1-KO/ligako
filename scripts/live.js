@@ -163,7 +163,7 @@ async function syncCard(ev, fights, F, espnEv, recheck) {
     ord += 1;
     // Parte de la cartelera: la de su bloque de horario en ESPN; si ESPN no lo deja claro, la de la pelea caída
     const nf = { id: `${ev.id}-${String(ord).padStart(2, '0')}`, event_id: ev.id, ord, slot: espnSlot(c, comps) || prev?.slot || 'Preliminares',
-      a: ids[0], b: ids[1], division, title: false, rounds: 3 };
+      a: ids[0], b: ids[1], division, title: false, rounds: 3, part_at: c.date ? new Date(c.date).toISOString() : null };
     const rank = Object.fromEntries(Object.values(F).map((x) => [x.id, x.rank]));
     const exp = expectedPoints([{ ...nf, pA: 0.5 }], rank);
     nf.prizes = fightPrizes({ ...nf, pA: 0.5 });   // premios de las predicciones (por si es de la cartelera principal)
@@ -173,7 +173,7 @@ async function syncCard(ev, fights, F, espnEv, recheck) {
       await q(db.from('event_fighters').upsert(ids.map((id) => ({ event_id: ev.id, fighter_id: id, exp: +exp[id].toFixed(1), raw: +rawPrice(exp[id], rank[id]).toFixed(3) }))));
       await rpc('add_fight_to_markets', { p_fight: nf.id });
     }
-    fights.push(nf);
+    fights.push({ ...nf, status: 'scheduled' });   // syncSlots la coloca en su orden en esta misma lectura
   }
 }
 
@@ -205,6 +205,7 @@ async function syncSlots(ev, fights, F, espnEv) {
     if (want && f.slot !== want && !(want === 'Cartelera principal' && MAIN_SLOTS.includes(f.slot)) && !['Estelar', 'Coestelar'].includes(f.slot)) ch.slot = want;
     const ord = comps.length - comps.indexOf(c);
     if (f.ord !== ord) ch.ord = ord;
+    if (c.date && (!f.part_at || new Date(f.part_at).getTime() !== new Date(c.date).getTime())) ch.part_at = new Date(c.date).toISOString();
     if (!Object.keys(ch).length) continue;
     if (ch.slot) {
       const nf = { ...f, ...ch, pA: f.pa ?? 0.5 };
@@ -216,6 +217,30 @@ async function syncSlots(ev, fights, F, espnEv) {
     if (!DRY) await q(db.from('fights').update(ch).eq('id', f.id));
     Object.assign(f, ch);
   }
+}
+
+// ───────────── Horario del día del evento según ESPN ─────────────
+// Si ESPN cambia la hora de la primera pelea (y se confirma en una segunda lectura), se mueven el inicio, el cierre de cláusulas
+// y el mini mercado (la hora anterior) y, si hace falta, los clausulazos sin escudo (al menos 3 h antes del mini mercado).
+// Solo lo que aún no ha pasado. El cierre del mercado no se toca (de él dependen las etapas); un cambio de más de 6 h se avisa.
+async function syncTimes(ev, espnEv, day) {
+  const first = (e) => { const cs = (e?.competitions || []).filter((c) => !isCancelled(c) && c.date); return cs.length >= 6 ? Math.min(...cs.map((c) => new Date(c.date).getTime())) : NaN; };
+  const start = first(espnEv), old = new Date(ev.starts_at).getTime(), now = Date.now();
+  if (!Number.isFinite(start) || Math.abs(start - old) < 5 * 60e3 || now >= old || now >= start) return;
+  if (Math.abs(start - old) > 6 * 3600e3) { log(`::warning::ESPN cambia el inicio del evento ${ev.id} de ${ev.starts_at} a ${new Date(start).toISOString()}: es mucho, revísalo a mano`); return; }
+  await new Promise((z) => setTimeout(z, 5000));
+  const again = await get(`${SITE}?dates=${day}`).catch(() => null);
+  const ev2 = again?.events?.find((e) => String(e.id) === String(espnEv.id));
+  if (first(ev2) !== start) return;   // no se confirma: se espera a la siguiente lectura
+  const iso = (t) => new Date(t).toISOString();
+  const lastHour = start - 3600e3;
+  const ch = { starts_at: iso(start) };
+  for (const k of ['clauses_until', 'free_from']) if (new Date(ev[k]).getTime() > now && lastHour > now) ch[k] = iso(lastHour);
+  const ns = new Date(ev.no_shield_from).getTime();
+  if (ns > now && ns > lastHour - 3 * 3600e3 && lastHour - 3 * 3600e3 > now) ch.no_shield_from = iso(lastHour - 3 * 3600e3);
+  log(`El evento ${ev.id} pasa a empezar a las ${new Date(start).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })} (hora de Madrid), como en ESPN`);
+  if (!DRY) await q(db.from('events').update(ch).eq('id', ev.id));
+  Object.assign(ev, ch);
 }
 
 // ───────────── Cambios de cartelera según Wikipedia (suele ir por delante de ESPN) ─────────────
@@ -382,6 +407,7 @@ async function main() {
   if (Date.now() < start) {
     await syncCard(ev, fights, F, espnEv, recheck);
     await syncSlots(ev, fights, F, espnEv).catch((e) => log('Partes de la cartelera: ' + e.message));
+    await syncTimes(ev, espnEv, day).catch((e) => log('Horario: ' + e.message));
     await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));
     await syncRecords(fights, F, espnEv);
     if (process.env.FORCE !== '1' && Date.now() < start - 30 * 60e3) { console.log(`Evento ${ev.id}: cartelera revisada, aún no ha empezado`); return; }

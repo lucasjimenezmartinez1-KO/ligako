@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { supabase, errText } from '../supabase.js';
 import { DIVS, METHODS, fmt, fmtM, fmtDate, fmtTime, rankLabel, surname, evName } from '../format.js';
 import { Avatar, FaceOff, OwnerTag, useToast } from '../ui.jsx';
-import { phase, slotGroups, activeFights , mainFights } from '../helpers.js';
+import { phase, slotGroups, activeFights , mainFights, partStart } from '../helpers.js';
 
 export default function Evento(c) {
   const ph = phase(c.ev, c.le);
@@ -71,10 +71,9 @@ function CompactList({ c, fights }) {
 
 function Cartelera(c) {
   const g = slotGroups(c);
-  const t0 = new Date(c.ev.starts_at).getTime();
   return (
     <>
-      <div className="row between"><h2 className="h-display h2">Cartelera principal</h2><span className="small muted">{fmtTime(t0 + 4 * 3600e3)}</span></div>
+      <div className="row between"><h2 className="h-display h2">Cartelera principal</h2><span className="small muted">{fmtTime(partStart(c, 'Cartelera principal'))}</span></div>
       {g.title.map((f) => (
         <FaceOff key={f.id} A={c.F[f.a]} B={c.F[f.b]} height={236}
           tag={`${f.slot.toUpperCase()} · ${f.rounds} ASALTOS`} belt={'TÍTULO ' + DIVS[f.division].n.toUpperCase()}>
@@ -83,11 +82,11 @@ function Cartelera(c) {
       ))}
       {g.main.map((f) => <MidRow key={f.id} c={c} f={f} />)}
       {g.prelims.length > 0 && <>
-        <div className="row between" style={{ marginTop: 6 }}><h2 className="h-display" style={{ fontSize: 20 }}>Preliminares</h2><span className="small muted">{fmtTime(t0 + 2 * 3600e3)} · pocos puntos</span></div>
+        <div className="row between" style={{ marginTop: 6 }}><h2 className="h-display" style={{ fontSize: 20 }}>Preliminares</h2><span className="small muted">{fmtTime(partStart(c, 'Preliminares'))} · pocos puntos</span></div>
         <CompactList c={c} fights={g.prelims} />
       </>}
       {g.early.length > 0 && <>
-        <div className="row between" style={{ marginTop: 6 }}><h2 className="h-display" style={{ fontSize: 20 }}>Primeras preliminares</h2><span className="small muted">{fmtTime(t0)} · pocos puntos</span></div>
+        <div className="row between" style={{ marginTop: 6 }}><h2 className="h-display" style={{ fontSize: 20 }}>Primeras preliminares</h2><span className="small muted">{fmtTime(partStart(c, 'Primeras preliminares'))} · pocos puntos</span></div>
         <CompactList c={c} fights={g.early} />
       </>}
       <p className="note">En negrita, tus luchadores y aquellos por los que has pujado.</p>

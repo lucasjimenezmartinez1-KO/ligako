@@ -42,6 +42,14 @@ export async function share(text, url) {
 export const MAIN_SLOTS = ['Estelar', 'Coestelar', 'Cartelera principal'];
 export const mainFights = (c) => activeFights(c).filter((f) => MAIN_SLOTS.includes(f.slot));
 
+// Hora de inicio de una parte de la cartelera: la de ESPN (fights.part_at, la mantiene live.js); si no la hay, inicio +0 / +2 / +4 h
+export function partStart(c, slot) {
+  const main = MAIN_SLOTS.includes(slot);
+  const same = activeFights(c).filter((f) => f.part_at && (main ? MAIN_SLOTS.includes(f.slot) : f.slot === slot));
+  if (same.length) return Math.min(...same.map((f) => new Date(f.part_at).getTime()));
+  return new Date(c.ev.starts_at).getTime() + (main ? 4 : slot === 'Preliminares' ? 2 : 0) * 3600e3;
+}
+
 // Cláusula: 25 % más de lo pagado (o del valor, si es mayor) + lo que el dueño haya invertido en subirla (1 M → +1,5 M, hasta el doble)
 export const clauseBase = (o) => Math.round(Math.max(Number(o.paid) || 0, Number(o.value)) * 1.25 * 10) / 10;
 export const clausePrice = (o) => Math.round((clauseBase(o) + (Number(o.clause_extra) || 0)) * 10) / 10;

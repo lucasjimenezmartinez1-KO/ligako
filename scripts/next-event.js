@@ -130,7 +130,7 @@ export async function loadNextEvent(db, { log = console.log, day = null, dry = f
     else if (kalshi[norm(A.name)] && kalshi[norm(B.name)]) { pA = kalshi[norm(A.name)] / (kalshi[norm(A.name)] + kalshi[norm(B.name)]); src = 'Kalshi'; }
     else if (espnML(c, 0) != null && espnML(c, 1) != null) { pA = oddsProb(espnML(c, 0), espnML(c, 1)); src = 'ESPN'; }
     return { id: `${id}-${String(ord).padStart(2, '0')}`, event_id: id, ord, slot, a: A.id, b: B.id, division: division || A.division || 'ligero',
-      title, rounds: title || ord === 1 ? 5 : 3, pA, status: cancelled.has(k) ? 'cancelled' : 'scheduled', src };
+      title, rounds: title || ord === 1 ? 5 : 3, part_at: c.date ? new Date(c.date).toISOString() : null, pA, status: cancelled.has(k) ? 'cancelled' : 'scheduled', src };
   }).sort((x, y) => x.ord - y.ord);
   const active = fights.filter((f) => f.status !== 'cancelled');
 
@@ -163,7 +163,7 @@ export async function loadNextEvent(db, { log = console.log, day = null, dry = f
   if (refresh) {   // mismas peleas: actualizar probabilidad, título, premios y precios; las ligas reescalan con sync_league
     const cur = await q(db.from('fights').select('id,a,b').eq('event_id', id));
     if (cur.length !== fights.length || cur.some((c) => !fights.find((f) => f.id === c.id && f.a === c.a && f.b === c.b))) { log(`Evento ${id}: la cartelera ha cambiado, se encarga el directo`); return existing; }
-    for (const { pA, src, ...f } of fights) await q(db.from('fights').update({ pa: src === 'sin cuotas' ? null : Math.round(pA * 1000) / 1000, title: f.title, rounds: f.rounds, prizes: f.status === 'cancelled' ? null : fightPrizes({ ...f, pA }, stats) }).eq('id', f.id));
+    for (const { pA, src, ...f } of fights) await q(db.from('fights').update({ pa: src === 'sin cuotas' ? null : Math.round(pA * 1000) / 1000, title: f.title, rounds: f.rounds, part_at: f.part_at, prizes: f.status === 'cancelled' ? null : fightPrizes({ ...f, pA }, stats) }).eq('id', f.id));
     await q(db.from('event_fighters').upsert(Object.keys(exp).map((fid) => ({ event_id: id, fighter_id: fid, exp: +exp[fid].toFixed(1), raw: +rawPrice(exp[fid], rank[fid]).toFixed(3) }))));
     for (const l of les) await db.rpc('sync_league', { p_league: l.league_id });
     log(`Evento ${id}: probabilidades y precios actualizados`);
