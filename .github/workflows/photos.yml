@@ -4,26 +4,32 @@ on:
   schedule:
     # Búsqueda constante de fotos con licencia para los que no tienen (cada 6 horas)
     - cron: '23 */6 * * *'
+    # Una vez por semana (lunes), además, busca fotos mejores para las que se eligieron solas
+    - cron: '41 4 * * 1'
   workflow_dispatch:
     inputs:
-      force:
-        description: 'Fotos concretas: id|File:Nombre.jpg|x,y,w,h;...'
-        required: false
-        default: ''
-      hero:
-        description: 'Ids que también llevan foto de portada (separados por comas)'
-        required: false
-        default: ''
       reject:
-        description: 'Ids con la foto equivocada (otra persona, logos): se quita, no se vuelve a usar y se busca otra'
+        description: 'Ids con la foto equivocada (otra persona, logos imposibles de tapar): se quita, no se vuelve a usar y se busca otra'
+        required: false
+        default: ''
+      blur:
+        description: 'Zonas a difuminar (logos), en fracciones de la carta: id|x,y,w,h|x,y,w,h;...'
+        required: false
+        default: ''
+      force:
+        description: 'Foto concreta de Commons: id|File:Nombre.jpg|x,y,w,h (recorte opcional en fracciones del original);...'
         required: false
         default: ''
       only:
-        description: 'Buscar solo estos ids (separados por comas; vacío = todos los que no tienen foto)'
+        description: 'Solo estos ids (separados por comas; vacío = todos)'
+        required: false
+        default: ''
+      research:
+        description: 'Buscar fotos mejores también para las que ya tienen (1)'
         required: false
         default: ''
 
-# Una sola búsqueda a la vez (las dos hacen commit)
+# Una sola búsqueda a la vez (todas hacen commit)
 concurrency:
   group: photos
   cancel-in-progress: false
@@ -41,21 +47,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --omit=dev && npm i --no-save sharp@0.33.5
+      - run: npm ci --omit=dev && npm i --no-save sharp@0.34.5
       - run: node scripts/photos.js
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || vars.SUPABASE_SERVICE_KEY }}
-          FORCE: ${{ github.event.inputs.force }}
-          HERO: ${{ github.event.inputs.hero }}
           REJECT: ${{ github.event.inputs.reject }}
+          BLUR: ${{ github.event.inputs.blur }}
+          FORCE: ${{ github.event.inputs.force }}
           ONLY: ${{ github.event.inputs.only }}
-          MAX_MINUTES: 45
+          RESEARCH: ${{ github.event.inputs.research || (github.event.schedule == '41 4 * * 1' && '1' || '') }}
+          MAX_MINUTES: 50
           FOUND_FILE: /tmp/photos-found.txt
       - name: Guardar las fotos
         run: |
-          git add -A public/fighters public/cards public/hero data/photo-blocklist.json
-          if git diff --cached --quiet; then echo "::notice::No hay fotos nuevas"; exit 0; fi
+          git add -A public/fighters public/cards public/hero data/photos.json data/photo-blocklist.json
+          if git diff --cached --quiet; then echo "::notice::No hay cambios en las fotos"; exit 0; fi
           names=$(cat /tmp/photos-found.txt 2>/dev/null | cut -c1-200)
           msg="Fotos de luchadores${names:+: $names}"
           # Autor = el dueño del repo: Vercel bloquea los despliegues de commits de otros autores

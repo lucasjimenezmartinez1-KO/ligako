@@ -1,23 +1,4 @@
 {
-  "alex-pereira": "nocard",
-  "alonzo-menifield": "nocard",
-  "arman-tsarukyan": "nocard",
-  "benoit-saint-denis": "nocard",
-  "bo-nickal": "nocard",
-  "cory-sandhagen": "nocard",
-  "islam-makhachev": "nocard",
-  "jessica-andrade": "nocard",
-  "joshua-van": "nocard",
-  "justin-gaethje": "nocard",
-  "leon-edwards": "nocard",
-  "max-holloway": "nocard",
-  "paulo-costa": "nocard",
-  "raul-rosas-jr": "nocard",
-  "robert-whittaker": "nocard",
-  "sean-strickland": "nocard",
-  "tracy-cortez": "nocard",
-  "valentina-shevchenko": "nocard",
-  "vitor-petrino": "nocard",
   "gabriel-santos": [
     "File:GabrielGonzaga2.png"
   ],
@@ -34,12 +15,34 @@
     "File:Jake Mattews & Jon Jones.jpg"
   ],
   "tyrell-fortune": [
-    "File:Bradley v Fortune Tournoi GPSO 2014 t135657 (cropped).jpg"
+    "File:Bradley v Fortune Tournoi GPSO 2014 t135657 (cropped).jpg",
+    "File:Bradley v Fortune Tournoi GPSO 2014 t135657.jpg"
   ],
   "quillan-salkilld": [
     "File:Qsalkilld.png"
   ],
   "song-yadong": [
-    "File:Song Yadong at UFC Macau.jpg"
+    "File:Song Yadong at UFC Macau.jpg",
+    "File:Song Yadong.jpg"
+  ],
+  "bruno-silva": [
+    "File:Bruno Silva ufc Brazil.jpg"
+  ],
+  "mehemmedeli-osmanli": [
+    "File:08 - Shamil Boraev vs Mehemmedeli Osmanli-8916.jpg"
+  ],
+  "tracy-cortez": [
+    "File:Tracy Cortez UFC 322.png",
+    "File:Tracy Cortez UFC.png"
+  ],
+  "alonzo-menifield": [
+    "File:Alonzo Menifield Jan 20, 2019.jpg"
+  ],
+  "paulo-costa": [
+    "File:302-costa.png",
+    "File:Paulo Costa UFC 300.png"
+  ],
+  "zhang-weili": [
+    "File:张伟丽.png"
   ]
 }

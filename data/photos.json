@@ -1,0 +1,2116 @@
+{
+  "aaron-pico": {
+    "src": "File:Wrestler Aaron Pico 2014.png",
+    "credit": "WrestlingSavesLives · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Wrestler_Aaron_Pico_2014.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8875
+    ],
+    "r": "f358d23b4afd"
+  },
+  "abus-magomedov": {
+    "src": "File:Abusupiyan Magomedov on Rue Saint-Honoré, Paris, 2026-02-13 (cropped).jpg",
+    "credit": "Verisurma · CC0 · https://commons.wikimedia.org/wiki/File:Abusupiyan_Magomedov_on_Rue_Saint-Honor%C3%A9,_Paris,_2026-02-13_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1194,
+      0.851,
+      0.3659
+    ],
+    "r": "933c89440c4e"
+  },
+  "aiemann-zahabi": {
+    "src": "File:Aiemann Zahabi.png",
+    "credit": "MM-eh · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Aiemann_Zahabi.png",
+    "status": "ok",
+    "crop": [
+      0.022,
+      0,
+      0.8899,
+      1
+    ],
+    "r": "0ea2139b024c"
+  },
+  "aleksandar-rakic": {
+    "src": "File:Aleksandar Rakic.jpg",
+    "credit": "SE Asian Football · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Aleksandar_Rakic.jpg",
+    "status": "ok",
+    "crop": [
+      0.125,
+      0,
+      0.75,
+      1
+    ],
+    "r": "d2aff123efba"
+  },
+  "aleksandre-topuria": {
+    "src": "File:Aleksandre Topuria at the UFC Freedom 250 Ceremony.jpg",
+    "credit": "U.S. Army photo by Sgt. 1st Class Brittany Primavera · Public domain · https://commons.wikimedia.org/wiki/File%3AAleksandre_Topuria_at_the_UFC_Freedom_250_Ceremony.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.056,
+      1,
+      0.944
+    ],
+    "r": "d6f714909fd8",
+    "blur": [
+      [
+        0.18,
+        0.5,
+        0.5,
+        0.14
+      ]
+    ]
+  },
+  "alex-pereira": {
+    "src": "File:Freedom 250 press conference at the Lincoln Memorial on June 12, 2026 - 26(cropped).jpg",
+    "credit": "U.S. Department of the Interior · Public domain · https://commons.wikimedia.org/wiki/File:Freedom_250_press_conference_at_the_Lincoln_Memorial_on_June_12,_2026_-_26(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0.31,
+      0,
+      0.36,
+      0.3346
+    ],
+    "r": "715f1e135983"
+  },
+  "alexa-grasso": {
+    "src": "File:Alexa Grasso 2023 01.png",
+    "credit": "PelucheEn ElEstuche · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Alexa_Grasso_2023_01.png",
+    "status": "ok",
+    "crop": [
+      0.1187,
+      0,
+      0.8249,
+      1
+    ],
+    "r": "1f6ea9b00e18"
+  },
+  "alexander-volkanovski": {
+    "src": "File:Alexander Volkanovski in 2021.jpg",
+    "credit": "NAPARAZZI · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File%3AAlexander_Volkanovski_in_2021.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Alexander Volkanovski at UFC 232.jpg",
+      "File:Alex Volkanovski.jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      0.868,
+      1
+    ],
+    "r": "c198e08da216"
+  },
+  "alexander-volkov": {
+    "src": "File:Alexander Volkov in M-1 (cropped).jpg",
+    "credit": "S.Troshchenko · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AAlexander_Volkov_in_M-1_(cropped).jpg",
+    "status": "ok",
+    "from": "Commons",
+    "alts": [
+      "File:Sergei Pavlovich vs Alexander Volkov face off (cropped).png",
+      "File:Alexander Volkov in M-1.jpg"
+    ],
+    "crop": [
+      0.28,
+      0.0461,
+      0.36,
+      0.3434
+    ],
+    "r": "ad0309820218"
+  },
+  "alexandre-pantoja": {
+    "src": "File:Pantoja 2025.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Pantoja_2025.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8786,
+      1
+    ],
+    "r": "28ad0644f88d"
+  },
+  "aljamain-sterling": {
+    "src": "File:Alijamain Sterling at UFC 228.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Alijamain_Sterling_at_UFC_228.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9406,
+      1
+    ],
+    "r": "89def1b38587",
+    "blur": [
+      [
+        0.15,
+        0.25,
+        0.18,
+        0.15
+      ],
+      [
+        0.85,
+        0.12,
+        0.15,
+        0.18
+      ],
+      [
+        0.83,
+        0.58,
+        0.17,
+        0.16
+      ]
+    ]
+  },
+  "alonzo-menifield": {
+    "src": "File:Alonzo Menifield Jan 20, 2019.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Alonzo_Menifield_Jan_20,_2019.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9375
+    ],
+    "r": "f462c26e9602"
+  },
+  "amanda-nunes": {
+    "src": "File:Amanda Nunes UFC 2023.png",
+    "credit": "Esporte na Band · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AAmanda_Nunes_UFC_2023.png",
+    "status": "ok",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Ceremonial weigh ins - Amanda Nunes vs Julianna Peña UFC 269 (cropped).jpg",
+      "File:Amanda Nunes.jpg"
+    ],
+    "crop": [
+      0.293,
+      0.05,
+      0.4419,
+      0.5
+    ],
+    "r": "5ab944e99e7b",
+    "blur": [
+      [
+        0.28,
+        0.2,
+        0.2,
+        0.09
+      ]
+    ]
+  },
+  "amanda-ribas": {
+    "src": "File:VR5 1744 (52868673328) (cropped).jpg",
+    "credit": "Web Summit Rio from Rio de Janeiro, Brazil · CC BY 2.0 · https://commons.wikimedia.org/wiki/File%3AVR5_1744_(52868673328)_(cropped).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Web Summit Rio 2023 - 6343 (52868673328) (cropped).jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.9994
+    ],
+    "r": "eee558e6c877"
+  },
+  "angela-hill": {
+    "src": "File:Angela Hill victorious at Friday Night Fights.jpg",
+    "credit": "Friday Night Fights MuayThai · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Angela_Hill_victorious_at_Friday_Night_Fights.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1201,
+      0.8494,
+      0.6433
+    ],
+    "r": "ddce35a9d075",
+    "blur": [
+      [
+        0.38,
+        0.68,
+        0.62,
+        0.32
+      ],
+      [
+        0.25,
+        0.08,
+        0.18,
+        0.1
+      ]
+    ]
+  },
+  "arman-tsarukyan": {
+    "src": "File:Arman Tsarukyan 2019.jpg",
+    "credit": "inFocus media · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AArman_Tsarukyan_2019.jpg",
+    "status": "ok",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Arman Tsarukyan 2024.png"
+    ],
+    "crop": [
+      0.077,
+      0,
+      0.488,
+      0.76
+    ],
+    "r": "f21f1e73f824",
+    "blur": [
+      [
+        0.08,
+        0.7,
+        0.26,
+        0.14
+      ],
+      [
+        0,
+        0.88,
+        1,
+        0.12
+      ]
+    ]
+  },
+  "arnold-allen": {
+    "src": "File:Arnold Allen at UFC Fight Night 147 in London.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Arnold_Allen_at_UFC_Fight_Night_147_in_London.jpg",
+    "status": "ok",
+    "crop": [
+      0.0729,
+      0,
+      0.9271,
+      1
+    ],
+    "r": "87fe98cb940e",
+    "blur": [
+      [
+        0,
+        0.9,
+        0.2,
+        0.1
+      ]
+    ]
+  },
+  "asu-almabayev": {
+    "src": "File:AsuAlmabayev.png",
+    "credit": "Qazaq Stand Up · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:AsuAlmabayev.png",
+    "status": "ok",
+    "crop": [
+      0.0035,
+      0,
+      0.6163,
+      1
+    ],
+    "r": "d4c78db2b57d"
+  },
+  "belal-muhammad": {
+    "src": "File:Belal Muhammad UFC (cropped).jpg",
+    "credit": "Inaquout · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Belal_Muhammad_UFC_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9469
+    ],
+    "r": "6c6b5702be79"
+  },
+  "beneil-dariush": {
+    "src": "File:MMA Holiday Tour at Al Asad Air Base 11 (cropped).jpg",
+    "credit": "AL ASAD AIR BASE, IRAQ 12.18.2018 Photo by 1st Lt. Leland White 201… · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:MMA_Holiday_Tour_at_Al_Asad_Air_Base_11_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9462
+    ],
+    "r": "956988bdeda2"
+  },
+  "benoit-saint-denis": {
+    "src": "File:BSD training in 2020.jpg",
+    "credit": "Gowdu59 (Vincent Saint Denis, father of Benoït Saint Denis) · CC0 · https://commons.wikimedia.org/wiki/File%3ABSD_training_in_2020.jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Benoît SAINT DENIS combattant UFC.jpg",
+      "File:Benoit Saint Denis à l'entraînement.jpg",
+      "File:Benoît SAINT DENIS' coaches.jpg"
+    ],
+    "crop": [
+      0.1227,
+      0,
+      0.7555,
+      1
+    ],
+    "r": "69a19c978f03"
+  },
+  "bo-nickal": {
+    "src": "File:Bo Nickal (52791819473).jpg",
+    "credit": "Noah Riffe · Public domain · https://commons.wikimedia.org/wiki/File%3ABo_Nickal_(52791819473).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Bo Nickal 2024.png",
+      "File:Bo Nickal Las Vegas 2023.jpg"
+    ],
+    "crop": [
+      0.0167,
+      0,
+      0.9665,
+      1
+    ],
+    "r": "99a4bbb73937"
+  },
+  "brandon-moreno": {
+    "src": "File:Brandon Moreno February 2021.jpg",
+    "credit": "DiarioMMA · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Brandon_Moreno_February_2021.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8889
+    ],
+    "r": "b3eaa9420eae",
+    "blur": [
+      [
+        0.2,
+        0.44,
+        0.62,
+        0.34
+      ]
+    ]
+  },
+  "brendan-allen": {
+    "src": "File:BrendanAllen.png",
+    "credit": "WEIGHING IN · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:BrendanAllen.png",
+    "status": "ok",
+    "crop": [
+      0.1655,
+      0,
+      0.8345,
+      1
+    ],
+    "r": "1a56207fff43"
+  },
+  "brian-ortega": {
+    "src": "File:Brian Ortega on MMAnytt.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Brian_Ortega_on_MMAnytt.jpg",
+    "status": "ok",
+    "crop": [
+      0.1282,
+      0,
+      0.5557,
+      1
+    ],
+    "r": "6a91c11300c7",
+    "blur": [
+      [
+        0,
+        0.5,
+        0.4,
+        0.27
+      ],
+      [
+        0.83,
+        0.03,
+        0.17,
+        0.2
+      ]
+    ]
+  },
+  "bruno-silva": {
+    "src": "File:Bruno Silva ufc Brazil.jpg",
+    "credit": "Rodrigofight · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3ABruno_Silva_ufc_Brazil.jpg",
+    "status": "ok",
+    "crop": [
+      0.0926,
+      0,
+      0.7505,
+      1
+    ],
+    "r": "abd0cb4c832e"
+  },
+  "caio-borralho": {
+    "src": "File:Caio Borralho 2025.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Caio_Borralho_2025.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.7509,
+      1
+    ],
+    "r": "a76651b7ef82"
+  },
+  "carlos-prates": {
+    "src": "File:Carlos Prates 2026.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Carlos_Prates_2026.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9398,
+      1
+    ],
+    "r": "60b4f57e2b09"
+  },
+  "carlos-ulberg": {
+    "src": "File:Motorcycle stunts on the South Lawn of the White House ahead of UFC Freedom 250, Saturday, June 13, 2026 - 11(cropped).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File:Motorcycle_stunts_on_the_South_Lawn_of_the_White_House_ahead_of_UFC_Freedom_250,_Saturday,_June_13,_2026_-_11(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8574
+    ],
+    "r": "efc611ba22f5"
+  },
+  "charles-oliveira": {
+    "src": "File:Charles Oliveira UFC.jpg",
+    "credit": "Renan Silva · CC0 · https://commons.wikimedia.org/wiki/File%3ACharles_Oliveira_UFC.jpg",
+    "status": "ok",
+    "crop": [
+      0.323,
+      0.319,
+      0.425,
+      0.319
+    ],
+    "r": "359cc0b9a8c3",
+    "blur": [
+      [
+        0,
+        0.8,
+        0.8,
+        0.2
+      ]
+    ]
+  },
+  "chase-hooper": {
+    "src": "File:Chase Hooper 2022.png",
+    "credit": "Onlyfans · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AChase_Hooper_2022.png",
+    "status": "ok",
+    "crop": [
+      0.0957,
+      0,
+      0.9043,
+      1
+    ],
+    "r": "07f87330ae75"
+  },
+  "ciryl-gane": {
+    "src": "File:Ciryl Gane en visite au centre d'entraînement du MHSC.jpg",
+    "credit": "MHSC TV - Montpellier Hérault Sport Club · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ACiryl_Gane_en_visite_au_centre_d'entra%C3%AEnement_du_MHSC.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Ciryl Gane in the Oval Office (while President Donald J. Trump is holding a meeting with UFC fighters).jpg",
+      "File:Ciryl Gane en visite au centre d'entraînement du MHSC (cropped).jpg"
+    ],
+    "crop": [
+      0.4766,
+      0,
+      0.4219,
+      1
+    ],
+    "r": "94f0746e7a31"
+  },
+  "cory-sandhagen": {
+    "src": "File:UFC's Corey Sandhagen brings his fighting spirit to the 1st SOW (1) (cropped).jpg",
+    "credit": "Senior Airman Ty Pilgrim · Public domain · https://commons.wikimedia.org/wiki/File%3AUFC's_Corey_Sandhagen_brings_his_fighting_spirit_to_the_1st_SOW_(1)_(cropped).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Cory Sandhagen at UFC Fight Night 143.jpg",
+      "File:UFC's Corey Sandhagen brings his fighting spirit to the 1st SOW (1).jpg"
+    ],
+    "crop": [
+      0,
+      0.0007,
+      1,
+      0.9993
+    ],
+    "r": "ca073eddfd23"
+  },
+  "curtis-blaydes": {
+    "src": "File:Curtis Blaydes.jpg",
+    "credit": "MMA Zone · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Curtis_Blaydes.jpg",
+    "status": "ok",
+    "crop": [
+      0.1677,
+      0,
+      0.8323,
+      1
+    ],
+    "r": "518a5e849171"
+  },
+  "dan-hooker": {
+    "src": "File:DanHooker2016.png",
+    "credit": "Fight Bros NZ · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:DanHooker2016.png",
+    "status": "ok",
+    "crop": [
+      0.0624,
+      0,
+      0.9376,
+      1
+    ],
+    "r": "a81d4ffa134f"
+  },
+  "deiveson-figueiredo": {
+    "src": "File:Deiveson Figueiredo 2024.jpg",
+    "credit": "Show Me The Money · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Deiveson_Figueiredo_2024.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0137,
+      1,
+      0.9863
+    ],
+    "r": "5e6d24347b87"
+  },
+  "derrick-lewis": {
+    "src": "File:UFC Freedom 250 Press Conference (9747952) (cropped).jpg",
+    "credit": "U.S. Army photo by Sgt. 1st Class Brittany Primavera · Public domain · https://commons.wikimedia.org/wiki/File:UFC_Freedom_250_Press_Conference_(9747952)_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8886
+    ],
+    "r": "161dac671fb6",
+    "blur": [
+      [
+        0.52,
+        0.03,
+        0.22,
+        0.13
+      ]
+    ]
+  },
+  "diego-lopes": {
+    "src": "File:UFC Freedom 250, the mixed martial arts event produced by the Ultimate Fighting Championship, Sunday, June 14, 2026, in the Grand Foyer of the White House - 31(cropped).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File:UFC_Freedom_250,_the_mixed_martial_arts_event_produced_by_the_Ultimate_Fighting_Championship,_Sunday,_June_14,_2026,_in_the_Grand_Foyer_of_the_White_House_-_31(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0608,
+      1,
+      0.9392
+    ],
+    "r": "909e0442796d",
+    "blur": [
+      [
+        0.5,
+        0.62,
+        0.18,
+        0.1
+      ]
+    ]
+  },
+  "dominick-reyes": {
+    "src": "File:Dominick Reyes 2024.png",
+    "credit": "Chamatkar Sandhu · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ADominick_Reyes_2024.png",
+    "status": "ok",
+    "from": "Wikidata",
+    "alts": [
+      "File:Dominick Reyes (54451224096).jpg",
+      "File:Dominick Reyes (8041987143) (cropped).jpg"
+    ],
+    "crop": [
+      0.0318,
+      0,
+      0.9682,
+      1
+    ],
+    "r": "7235c415b621",
+    "blur": [
+      [
+        0,
+        0.32,
+        0.32,
+        0.16
+      ],
+      [
+        0.9,
+        0.3,
+        0.1,
+        0.15
+      ],
+      [
+        0.88,
+        0.75,
+        0.12,
+        0.1
+      ],
+      [
+        0,
+        0,
+        0.56,
+        0.07
+      ]
+    ]
+  },
+  "dricus-du-plessis": {
+    "src": "File:IMG-Dricus-Duplessis(cropped).jpg",
+    "credit": "User:Philippe3017 · CC0 · https://commons.wikimedia.org/wiki/File:IMG-Dricus-Duplessis(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8732
+    ],
+    "r": "8bd1ac5842f1"
+  },
+  "gabriel-bonfim": {
+    "src": "File:Gabriel Bonfim 2025.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Gabriel_Bonfim_2025.jpg",
+    "status": "ok",
+    "crop": [
+      0.093,
+      0,
+      0.7509,
+      1
+    ],
+    "r": "54ef36f5e255"
+  },
+  "gillian-robertson": {
+    "src": "File:Gillian Robertson.png",
+    "credit": "MM-eh · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Gillian_Robertson.png",
+    "status": "ok",
+    "crop": [
+      0.0078,
+      0,
+      0.7344,
+      1
+    ],
+    "r": "2fe50d475b25"
+  },
+  "gregory-rodrigues": {
+    "src": "File:GregoryRodrigues.png",
+    "credit": "Show Me The Money · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:GregoryRodrigues.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0251,
+      1,
+      0.9749
+    ],
+    "r": "89f416cc1b06"
+  },
+  "ian-machado-garry": {
+    "src": "File:IanGarry.jpg",
+    "credit": "Oisinvg · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:IanGarry.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8506,
+      0.6311
+    ],
+    "r": "2c2d1bb09aaf"
+  },
+  "ikram-aliskerov": {
+    "src": "File:Ikram Aliskerov 2024.png",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Ikram_Aliskerov_2024.png",
+    "status": "ok",
+    "crop": [
+      0.0148,
+      0,
+      0.9852,
+      1
+    ],
+    "r": "f01d8afb7ebc",
+    "blur": [
+      [
+        0.58,
+        0.8,
+        0.28,
+        0.14
+      ],
+      [
+        0.72,
+        0.02,
+        0.28,
+        0.2
+      ],
+      [
+        0.82,
+        0.2,
+        0.18,
+        0.22
+      ]
+    ]
+  },
+  "ilia-topuria": {
+    "src": "File:Ilia Topuria at the Orbeliani Palace (cropped).jpg",
+    "credit": "საქართველოს პრეზიდენტის ადმინისტრაცია · CC BY 4.0 · https://commons.wikimedia.org/wiki/File%3AIlia_Topuria_at_the_Orbeliani_Palace_(cropped).jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:UFC Freedom 250 Ceremonial Weigh In (9748627)(cropped).jpg",
+      "File:Ninot de Ilia Topuria.jpg",
+      "File:Ilia Topuria at the Orbeliani Palace.jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.9765
+    ],
+    "r": "3fd18971ddb7"
+  },
+  "islam-makhachev": {
+    "src": "File:Islam Makhachev 2022 UFC belt (cropped).png",
+    "credit": "Новости ННТ · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Islam_Makhachev_2022_UFC_belt_(cropped).png",
+    "status": "ok",
+    "crop": [
+      0.25,
+      0,
+      0.55,
+      0.629
+    ],
+    "r": "351b827fd865"
+  },
+  "israel-adesanya": {
+    "src": "File:Israel Adesanya at UFC 230.jpg",
+    "credit": "MMMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AIsrael_Adesanya_at_UFC_230.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Israel Adesanya UFC 271.jpg",
+      "File:Israel Adesanya 2014.jpg"
+    ],
+    "crop": [
+      0.0228,
+      0,
+      0.9544,
+      1
+    ],
+    "r": "45fbfa23d20e"
+  },
+  "jan-b-achowicz": {
+    "src": "File:Jan Błachowicz.jpg",
+    "credit": "Artur Andrzej · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Jan_B%C5%82achowicz.jpg",
+    "status": "ok",
+    "crop": [
+      0.0627,
+      0,
+      0.9373,
+      1
+    ],
+    "r": "0c991fc0a337"
+  },
+  "jared-cannonier": {
+    "src": "File:Jared Cannonier 2024.png",
+    "credit": "Chamatkar Sandhu · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jared_Cannonier_2024.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1203,
+      1,
+      0.8643
+    ],
+    "r": "365667dc4ccf",
+    "blur": [
+      [
+        0,
+        0,
+        0.42,
+        0.14
+      ],
+      [
+        0,
+        0.48,
+        0.28,
+        0.16
+      ],
+      [
+        0.86,
+        0.48,
+        0.14,
+        0.16
+      ],
+      [
+        0.03,
+        0.88,
+        0.32,
+        0.12
+      ],
+      [
+        0.85,
+        0,
+        0.15,
+        0.2
+      ]
+    ]
+  },
+  "jasmine-jasudavicius": {
+    "src": "File:Jasmine Jasudavicius in 2023 02.png",
+    "credit": "MM-eh · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jasmine_Jasudavicius_in_2023_02.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.963
+    ],
+    "r": "4aa220667f84"
+  },
+  "jean-silva": {
+    "src": "File:Jean Silva (54451587575).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File:Jean_Silva_(54451587575).jpg",
+    "status": "ok",
+    "crop": [
+      0.1034,
+      0,
+      0.7932,
+      1
+    ],
+    "r": "116f90b46aa5"
+  },
+  "jessica-andrade": {
+    "src": "File:Jessica Andrade at UFC 228.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Jessica_Andrade_at_UFC_228.jpg",
+    "status": "ok",
+    "crop": [
+      0.3374,
+      0,
+      0.6626,
+      1
+    ],
+    "r": "4aa3408cc3cc",
+    "blur": [
+      [
+        0.83,
+        0.15,
+        0.17,
+        0.14
+      ],
+      [
+        0.05,
+        0.9,
+        0.5,
+        0.1
+      ],
+      [
+        0.9,
+        0.45,
+        0.1,
+        0.15
+      ],
+      [
+        0.83,
+        0.62,
+        0.17,
+        0.2
+      ]
+    ]
+  },
+  "jim-miller": {
+    "src": "File:Jim.miller.2.jpg",
+    "credit": "Aleks Ozolins · CC0 · https://commons.wikimedia.org/wiki/File%3AJim.miller.2.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.65,
+      0.5845
+    ],
+    "r": "154e2c3854fe",
+    "blur": [
+      [
+        0.74,
+        0.62,
+        0.26,
+        0.16
+      ]
+    ]
+  },
+  "jiri-prochazka": {
+    "src": "File:JiriProchazka2022.png",
+    "credit": "Show Jana Krause · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:JiriProchazka2022.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9788,
+      1
+    ],
+    "r": "0d1c1e7bf38e"
+  },
+  "joe-pyfer": {
+    "src": "File:JoePyfer.jpg",
+    "credit": "Checkin' Ringside · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:JoePyfer.jpg",
+    "status": "ok",
+    "crop": [
+      0.0083,
+      0,
+      0.8548,
+      1
+    ],
+    "r": "921e54c666dd"
+  },
+  "johnny-walker": {
+    "src": "File:AFSOC celebrates Outstanding Airmen of the Year (5).jpg",
+    "credit": "Airman Ashton Hamby · Public domain · https://commons.wikimedia.org/wiki/File%3AAFSOC_celebrates_Outstanding_Airmen_of_the_Year_(5).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8888
+    ],
+    "r": "699c04a44edb",
+    "blur": [
+      [
+        0.28,
+        0.9,
+        0.25,
+        0.1
+      ]
+    ]
+  },
+  "josh-hokit": {
+    "src": "File:UFC Freedom 250 Press Conference (9747953) (cropped).jpg",
+    "credit": "U.S. Army photo by Sgt. 1st Class Brittany Primavera · Public domain · https://commons.wikimedia.org/wiki/File:UFC_Freedom_250_Press_Conference_(9747953)_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8629
+    ],
+    "r": "0f90ca7681e5"
+  },
+  "joshua-van": {
+    "src": "File:Joshua Van 1.png",
+    "credit": "AlfredoMMA · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Joshua_Van_1.png",
+    "status": "ok",
+    "crop": [
+      0.2131,
+      0,
+      0.7623,
+      1
+    ],
+    "r": "fb559e42c176",
+    "blur": [
+      [
+        0.22,
+        0.07,
+        0.2,
+        0.1
+      ],
+      [
+        0.12,
+        0.85,
+        0.5,
+        0.15
+      ]
+    ]
+  },
+  "julianna-pena": {
+    "src": "File:2nd MLG company commander helps America’s heroes 140116-M-XX123-001 (cropped).jpg",
+    "credit": "right center · Public domain · https://commons.wikimedia.org/wiki/File:2nd_MLG_company_commander_helps_America%E2%80%99s_heroes_140116-M-XX123-001_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8504,
+      0.7085
+    ],
+    "r": "c9c67704fad5"
+  },
+  "justin-gaethje": {
+    "src": "File:Justin Gaethje at press conference.png",
+    "credit": "K22 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Justin_Gaethje_at_press_conference.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1107,
+      1,
+      0.8893
+    ],
+    "r": "2ca7579285b2",
+    "blur": [
+      [
+        0.05,
+        0.08,
+        0.36,
+        0.14
+      ],
+      [
+        0.66,
+        0.08,
+        0.34,
+        0.14
+      ],
+      [
+        0.43,
+        0.63,
+        0.18,
+        0.17
+      ],
+      [
+        0.86,
+        0.8,
+        0.14,
+        0.14
+      ],
+      [
+        0.08,
+        0.45,
+        0.1,
+        0.1
+      ],
+      [
+        0.88,
+        0.42,
+        0.12,
+        0.2
+      ]
+    ]
+  },
+  "kamaru-usman": {
+    "src": "File:KamaruUsmanPress2018.png",
+    "credit": "MMAnytt · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AKamaruUsmanPress2018.png",
+    "status": "ok",
+    "from": "Wikidata",
+    "alts": [
+      "File:Kamaru Usman.jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      0.6751,
+      1
+    ],
+    "r": "17dd74b84dfd",
+    "blur": [
+      [
+        0.2,
+        0,
+        0.65,
+        0.08
+      ]
+    ]
+  },
+  "kayla-harrison": {
+    "src": "File:Kayla Harrison Rio 2016b.jpg",
+    "credit": "Agência Brasil Fotografias · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Kayla_Harrison_Rio_2016b.jpg",
+    "status": "ok",
+    "crop": [
+      0.138,
+      0,
+      0.862,
+      1
+    ],
+    "r": "288eaeabfad9"
+  },
+  "kevin-holland": {
+    "src": "File:Kevin Holland at UFC 316 (54576727207).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File%3AKevin_Holland_at_UFC_316_(54576727207).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9767
+    ],
+    "r": "e1c65e57b088",
+    "blur": [
+      [
+        0,
+        0.7,
+        0.18,
+        0.2
+      ]
+    ]
+  },
+  "khalil-rountree-jr": {
+    "src": "File:Khalil Rountree, Jr..jpg",
+    "credit": "Slsinc · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Khalil_Rountree,_Jr..jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9818
+    ],
+    "r": "49680e2dd28d",
+    "blur": [
+      [
+        0.78,
+        0.18,
+        0.14,
+        0.14
+      ]
+    ]
+  },
+  "khamzat-chimaev": {
+    "src": "File:Khamzat Chimaev 2022.png",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Khamzat_Chimaev_2022.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.965
+    ],
+    "r": "2f374b839273",
+    "blur": [
+      [
+        0.52,
+        0.8,
+        0.18,
+        0.18
+      ],
+      [
+        0.18,
+        0.18,
+        0.2,
+        0.16
+      ]
+    ]
+  },
+  "kyoji-horiguchi": {
+    "src": "File:KyojiHoriguchi.jpg",
+    "credit": "Gyutan329pii · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:KyojiHoriguchi.jpg",
+    "status": "ok",
+    "crop": [
+      0.0634,
+      0,
+      0.7478,
+      1
+    ],
+    "r": "3f94ec48a15a",
+    "blur": [
+      [
+        0.07,
+        0.25,
+        0.5,
+        0.5
+      ],
+      [
+        0.83,
+        0.3,
+        0.17,
+        0.45
+      ]
+    ]
+  },
+  "leon-edwards": {
+    "src": "File:Leon Edwards 2021.png",
+    "credit": "James English · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ALeon_Edwards_2021.png",
+    "status": "ok",
+    "from": "Wikidata",
+    "alts": [
+      "File:Leon Edwards UFC BELT 2023.png"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.994
+    ],
+    "r": "6064bec3490d",
+    "blur": [
+      [
+        0,
+        0.7,
+        0.15,
+        0.25
+      ]
+    ]
+  },
+  "lone-er-kavanagh": {
+    "src": "https://www.youtube.com/watch?v=905yGGwuFCE",
+    "credit": "Grassroots BOXIN (fotograma de vídeo) · CC BY · https://www.youtube.com/watch?v=905yGGwuFCE",
+    "status": "keep"
+  },
+  "luana-santos": {
+    "src": "File:Luana Santos at the UFC by Maritza Sanchez 01.jpg",
+    "credit": "Maritza Sanchez · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Luana_Santos_at_the_UFC_by_Maritza_Sanchez_01.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9889
+    ],
+    "r": "f995a111d3f2",
+    "blur": [
+      [
+        0.28,
+        0.46,
+        0.22,
+        0.11
+      ],
+      [
+        0.6,
+        0.46,
+        0.25,
+        0.1
+      ]
+    ]
+  },
+  "mackenzie-dern": {
+    "src": "File:Mackenzie Dern.png",
+    "credit": "Canal Faixa Preta · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Mackenzie_Dern.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1206,
+      1,
+      0.8418
+    ],
+    "r": "d710fbef68a9"
+  },
+  "magomed-ankalaev": {
+    "src": "File:Magomed Ankalaev at UFC Fight Night 136 in Moscow, Russia.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Magomed_Ankalaev_at_UFC_Fight_Night_136_in_Moscow,_Russia.jpg",
+    "status": "ok",
+    "crop": [
+      0.0136,
+      0,
+      0.8486,
+      1
+    ],
+    "r": "d53090924018",
+    "blur": [
+      [
+        0,
+        0.78,
+        0.09,
+        0.14
+      ],
+      [
+        0.1,
+        0,
+        0.6,
+        0.08
+      ]
+    ]
+  },
+  "manel-kape": {
+    "src": "File:ManelKape2017.png",
+    "credit": "Bruno Massami · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:ManelKape2017.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0288,
+      1,
+      0.9414
+    ],
+    "r": "d450b6732d44",
+    "blur": [
+      [
+        0,
+        0.53,
+        0.28,
+        0.25
+      ],
+      [
+        0.15,
+        0.85,
+        0.85,
+        0.15
+      ]
+    ]
+  },
+  "manon-fiorot": {
+    "src": "File:MANON FIOROT ET ALDRIC CASSATA, LE COUPLE GOAL DU MMA - MMA EXTRA ROUND -22 - YouTube - 0-28-31 (cropped).jpg",
+    "credit": "Lucie Bertaud · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:MANON_FIOROT_ET_ALDRIC_CASSATA,_LE_COUPLE_GOAL_DU_MMA_-_MMA_EXTRA_ROUND_-22_-_YouTube_-_0-28-31_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.6535,
+      1
+    ],
+    "r": "2ee129245361"
+  },
+  "mario-bautista": {
+    "src": "File:Mario Bautista (2019).png",
+    "credit": "NotimexTV · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Mario_Bautista_(2019).png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.7744,
+      1
+    ],
+    "r": "48bbd5d960f3"
+  },
+  "mario-pinto": {
+    "src": "File:Mario Pinto Interview.png",
+    "credit": "Laurencedotcomputer · CC0 · https://commons.wikimedia.org/wiki/File:Mario_Pinto_Interview.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8177,
+      1
+    ],
+    "r": "b70b87df0b1f"
+  },
+  "marlon-vera": {
+    "src": "File:Marlon Vera LA Fleet Week USS Essex Tour 9702269 (cropped).jpg",
+    "credit": "Mass Communication Specialist 1st Class Russell R. Rhodes Jr. · Public domain · https://commons.wikimedia.org/wiki/File:Marlon_Vera_LA_Fleet_Week_USS_Essex_Tour_9702269_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8879
+    ],
+    "r": "49dfaf286f6f"
+  },
+  "mateusz-gamrot": {
+    "src": "File:Mateusz Gamrot (cropped).jpg",
+    "credit": "Roger Gor · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Mateusz_Gamrot_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9461
+    ],
+    "r": "ec4ffaf5119d"
+  },
+  "mauricio-ruffy": {
+    "src": "File:UFC Freedom 250 press conference at the Lincoln Memorial in Washington, D.C., Friday, June 12, 2026 - 22(cropped).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File:UFC_Freedom_250_press_conference_at_the_Lincoln_Memorial_in_Washington,_D.C.,_Friday,_June_12,_2026_-_22(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0.0723,
+      0,
+      0.9175,
+      1
+    ],
+    "r": "bc67d27a8b49"
+  },
+  "max-holloway": {
+    "src": "File:Blue Angels' VIP Rider Max Holloway (1) (cropped).jpg",
+    "credit": "Cpl. Samantha Sanchez · Public domain · https://commons.wikimedia.org/wiki/File%3ABlue_Angels'_VIP_Rider_Max_Holloway_(1)_(cropped).jpg",
+    "status": "review",
+    "from": "Wikipedia",
+    "alts": [
+      "File:Max Holloway BMF.png",
+      "File:Max Holloway 180426-D-SW162-2177 (41705852212).jpg",
+      "File:Max Holloway 2018 (cropped).jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "r": "d71192f532d9"
+  },
+  "maycee-barber": {
+    "src": "File:Maycee Barber (cropped).png",
+    "credit": "Maritza Sanchez · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Maycee_Barber_(cropped).png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8667
+    ],
+    "r": "a3b593a1d028"
+  },
+  "mehemmedeli-osmanli": {
+    "src": "File:08 - Shamil Boraev vs Mehemmedeli Osmanli-8916.jpg",
+    "credit": "Gismat · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3A08_-_Shamil_Boraev_vs_Mehemmedeli_Osmanli-8916.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9375,
+      1
+    ],
+    "r": "1016b882c6ec"
+  },
+  "merab-dvalishvili": {
+    "src": "File:Merab Dvalishvili at UFC 316 (cropped).jpg",
+    "credit": "Margo Martin · Public domain · https://commons.wikimedia.org/wiki/File:Merab_Dvalishvili_at_UFC_316_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9283
+    ],
+    "r": "e02e454e1b5a",
+    "blur": [
+      [
+        0.56,
+        0.66,
+        0.36,
+        0.34
+      ]
+    ]
+  },
+  "michael-morales": {
+    "src": "File:Michael Morales. QUITO, 27 DE MAYO DEL 2025 (cropped).jpg",
+    "credit": "Presidencia de la República del Ecuador · Public domain · https://commons.wikimedia.org/wiki/File:Michael_Morales._QUITO,_27_DE_MAYO_DEL_2025_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0.1154,
+      0,
+      0.8846,
+      1
+    ],
+    "r": "ff8ee56f2af2"
+  },
+  "mike-malott": {
+    "src": "File:Mike-malott-2023-ufc-fighter-canada.png",
+    "credit": "Btcfight · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Mike-malott-2023-ufc-fighter-canada.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9372,
+      1
+    ],
+    "r": "ab6841b5ed43"
+  },
+  "movsar-evloev": {
+    "src": "File:Movsar Evloev M-1 Challenge 2018.jpg",
+    "credit": "Press Service of the Head and Government of the Republic of Ingushetia · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Movsar_Evloev_M-1_Challenge_2018.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9393,
+      1
+    ],
+    "r": "84a7e1468751"
+  },
+  "nassourdine-imavov": {
+    "src": "File:Nassourdine Imavov.jpg",
+    "credit": "JoeKhanMMA · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3ANassourdine_Imavov.jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Nassourdine Imavov 2024.png"
+    ],
+    "crop": [
+      0,
+      0,
+      0.75,
+      1
+    ],
+    "r": "dabfc770970e"
+  },
+  "natalia-silva": {
+    "src": "File:Natália Silva 2025.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ANat%C3%A1lia_Silva_2025.jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Natalia Silva UFC.jpg"
+    ],
+    "crop": [
+      0.0933,
+      0,
+      0.75,
+      1
+    ],
+    "r": "c925a83f4d5b"
+  },
+  "neil-magny": {
+    "src": "File:Neil Magny.jpg",
+    "credit": "3d U.S. Infantry Regiment \"The Old Guard\" · Public domain · https://commons.wikimedia.org/wiki/File:Neil_Magny.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0579,
+      1,
+      0.9421
+    ],
+    "r": "44f54abc5936"
+  },
+  "norma-dumont": {
+    "src": "File:Norma Dumont OF.jpg",
+    "credit": "OnlyFans · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Norma_Dumont_OF.jpg",
+    "status": "ok",
+    "crop": [
+      0.0552,
+      0,
+      0.9448,
+      1
+    ],
+    "r": "dad74324ac44"
+  },
+  "nurullo-aliev": {
+    "src": "File:Nurullo Aliev.jpg",
+    "credit": "Nurullo Aliev · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Nurullo_Aliev.jpg",
+    "status": "ok",
+    "crop": [
+      0.5789,
+      0,
+      0.4211,
+      1
+    ],
+    "r": "864b250b5aea"
+  },
+  "paddy-pimblett": {
+    "src": "File:UFC Star Paddy The Baddy Pimblett tells his story (cropped).jpg",
+    "credit": "James English · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:UFC_Star_Paddy_The_Baddy_Pimblett_tells_his_story_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0.183,
+      0,
+      0.6331,
+      1
+    ],
+    "r": "18ac1a233a85"
+  },
+  "patricio-pitbull": {
+    "src": "File:Freire 2023.png",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Freire_2023.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9124
+    ],
+    "r": "b7d96a50f144"
+  },
+  "paulo-costa": {
+    "src": "File:302-costa.png",
+    "credit": "IYaReM · CC0 · https://commons.wikimedia.org/wiki/File:302-costa.png",
+    "status": "ok",
+    "crop": [
+      0.06,
+      0,
+      0.94,
+      1
+    ],
+    "r": "7f97156e4bac"
+  },
+  "petr-yan": {
+    "src": "File:PetrYan (cropped).jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3APetrYan_(cropped).jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8996
+    ],
+    "r": "676943bb6def",
+    "blur": [
+      [
+        0,
+        0.4,
+        0.1,
+        0.13
+      ],
+      [
+        0,
+        0,
+        0.32,
+        0.1
+      ]
+    ]
+  },
+  "rafael-fiziev": {
+    "src": "File:Fiziev 2023.png",
+    "credit": "SPORTS UZ · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Fiziev_2023.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9767,
+      1
+    ],
+    "r": "2f3df7a99cde"
+  },
+  "ramazan-temirov": {
+    "src": "File:Ramazan Temurov 2.jpg",
+    "credit": "Mikhail Volinkin1 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ramazan_Temurov_2.jpg",
+    "status": "ok",
+    "crop": [
+      0.0306,
+      0,
+      0.75,
+      1
+    ],
+    "r": "0c8910c0a0ca"
+  },
+  "raoni-barcelos": {
+    "src": "File:Photo of Raoni Barcelos.png",
+    "credit": "Knighthawk07 · CC0 · https://commons.wikimedia.org/wiki/File:Photo_of_Raoni_Barcelos.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.12,
+      1,
+      0.8757
+    ],
+    "r": "68cb8dc68206",
+    "blur": [
+      [
+        0.58,
+        0.92,
+        0.18,
+        0.08
+      ],
+      [
+        0.75,
+        0.3,
+        0.25,
+        0.18
+      ]
+    ]
+  },
+  "raquel-pennington": {
+    "src": "File:Raquel Pennington UFC (29214885452) (cropped).jpg",
+    "credit": "NATHANIEL GARCIA PHOTOGRAPHY · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File%3ARaquel_Pennington_UFC_(29214885452)_(cropped).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Raquel Pennington MCCS Twentynine Palms presents an action-packed MMA Fight Night Live at The Combat Center (5) (cropped).jpg",
+      "File:Raquel Pennington UFC (29322870015)(cropped).jpg"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.8909
+    ],
+    "r": "7446511cdafc"
+  },
+  "raul-rosas-jr": {
+    "src": "File:Raúl Rosas Jr. 2024.png",
+    "credit": "Chamatkar Sandhu · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Ra%C3%BAl_Rosas_Jr._2024.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9872
+    ],
+    "r": "9bd7385a1f0e",
+    "blur": [
+      [
+        0,
+        0,
+        0.6,
+        0.1
+      ],
+      [
+        0.85,
+        0,
+        0.15,
+        0.08
+      ],
+      [
+        0.88,
+        0.4,
+        0.12,
+        0.15
+      ],
+      [
+        0,
+        0.4,
+        0.16,
+        0.17
+      ]
+    ]
+  },
+  "reinier-de-ridder": {
+    "src": "File:Reinier post training 2.jpg",
+    "credit": "ReinierdeRidder · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Reinier_post_training_2.jpg",
+    "status": "ok",
+    "crop": [
+      0.1885,
+      0,
+      0.6854,
+      1
+    ],
+    "r": "a8fd3f8c3adb",
+    "blur": [
+      [
+        0.42,
+        0.43,
+        0.36,
+        0.15
+      ],
+      [
+        0.35,
+        0.57,
+        0.17,
+        0.13
+      ]
+    ]
+  },
+  "renato-moicano": {
+    "src": "File:Renato Moicano 2024.png",
+    "credit": "Show Me The Money · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Renato_Moicano_2024.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0.1201,
+      1,
+      0.8799
+    ],
+    "r": "4ba2a5e32268",
+    "blur": [
+      [
+        0.35,
+        0,
+        0.32,
+        0.15
+      ]
+    ]
+  },
+  "robert-whittaker": {
+    "src": "File:Robert Whittaker 2024.png",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Robert_Whittaker_2024.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.9943,
+      1
+    ],
+    "r": "b8338b3dd63d",
+    "blur": [
+      [
+        0,
+        0,
+        0.55,
+        0.25
+      ],
+      [
+        0.2,
+        0.7,
+        0.3,
+        0.17
+      ]
+    ]
+  },
+  "rose-namajunas": {
+    "src": "File:Rose Namajunas.jpg",
+    "credit": "Andy Grahn · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Rose_Namajunas.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9453
+    ],
+    "r": "70492486b1f2"
+  },
+  "salahdine-parnasse": {
+    "src": "File:ParnasseMMA2023.png",
+    "credit": "ZACK · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:ParnasseMMA2023.png",
+    "status": "ok",
+    "crop": [
+      0.0246,
+      0,
+      0.9754,
+      1
+    ],
+    "r": "0d72b3591fbe"
+  },
+  "sean-brady": {
+    "src": "File:SeanBrady.jpg",
+    "credit": "WEIGHING IN · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:SeanBrady.jpg",
+    "status": "ok",
+    "crop": [
+      0.1222,
+      0,
+      0.6315,
+      1
+    ],
+    "r": "a4281edc74f2"
+  },
+  "sean-o-malley": {
+    "src": "File:Sean O'Malley in 2024.jpg",
+    "credit": "Musicmakestheworldgoround · CC0 · https://commons.wikimedia.org/wiki/File:Sean_O%27Malley_in_2024.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8497,
+      0.6376
+    ],
+    "r": "db6b96d50490"
+  },
+  "sean-strickland": {
+    "src": "File:Sean Strickland 2022.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ASean_Strickland_2022.jpg",
+    "status": "ok",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Sean Strickland at UFN 200.png"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.9688
+    ],
+    "r": "1c8b36946af7",
+    "blur": [
+      [
+        0.58,
+        0.08,
+        0.42,
+        0.24
+      ],
+      [
+        0.32,
+        0.56,
+        0.25,
+        0.16
+      ]
+    ]
+  },
+  "sergei-pavlovich": {
+    "src": "File:SergeiPavlovich2018.png",
+    "credit": "Страна FM · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:SergeiPavlovich2018.png",
+    "status": "ok",
+    "crop": [
+      0.1307,
+      0,
+      0.8624,
+      1
+    ],
+    "r": "3b1a85e709da"
+  },
+  "shara-magomedov": {
+    "src": "File:Sharabutdin Magomedov 2024.png",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Sharabutdin_Magomedov_2024.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9002
+    ],
+    "r": "e4f0385120ce"
+  },
+  "song-yadong": {
+    "src": "File:Song Yadong.jpg",
+    "credit": "Bandysputed · CC BY 4.0 · https://commons.wikimedia.org/wiki/File%3ASong_Yadong.jpg",
+    "status": "ok",
+    "crop": [
+      0.4375,
+      0,
+      0.5625,
+      1
+    ],
+    "r": "7e24cbe69329"
+  },
+  "stephen-thompson": {
+    "src": "File:Stephen Thompson 2023.jpg",
+    "credit": "SC National Guard · Public domain · https://commons.wikimedia.org/wiki/File%3AStephen_Thompson_2023.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0.0945,
+      0.8506,
+      0.6615
+    ],
+    "r": "0568e7280241"
+  },
+  "steve-garcia": {
+    "src": "File:UFC Freedom 250 press conference at the Lincoln Memorial in Washington, D.C., Friday, June 12, 2026 - 10(cropped).jpg",
+    "credit": "The White House · Public domain · https://commons.wikimedia.org/wiki/File%3AUFC_Freedom_250_press_conference_at_the_Lincoln_Memorial_in_Washington%2C_D.C.%2C_Friday%2C_June_12%2C_2026_-_10(cropped).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:SteveGarcia.png"
+    ],
+    "crop": [
+      0,
+      0,
+      1,
+      0.959
+    ],
+    "r": "bf8b91993004"
+  },
+  "tallison-teixeira": {
+    "src": "File:Tallison Teixeira 2025.jpg",
+    "credit": "Sexto Round · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ATallison_Teixeira_2025.jpg",
+    "status": "ok",
+    "crop": [
+      0.1873,
+      0,
+      0.7508,
+      1
+    ],
+    "r": "10ac14f2a729"
+  },
+  "tatiana-suarez": {
+    "src": "File:Tatiana Suarez at UFC 228.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Tatiana_Suarez_at_UFC_228.jpg",
+    "status": "ok",
+    "crop": [
+      0.1115,
+      0,
+      0.6512,
+      1
+    ],
+    "r": "62ce0de0b69d"
+  },
+  "tatsuro-taira": {
+    "src": "File:Tatsuro taira 2025.png",
+    "credit": "에이든 우지 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Tatsuro_taira_2025.png",
+    "status": "ok",
+    "crop": [
+      0.0674,
+      0,
+      0.8035,
+      1
+    ],
+    "r": "9ea369676a00"
+  },
+  "tracy-cortez": {
+    "src": "File:Tracy Cortez UFC.png",
+    "credit": "We Fight All Night · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Tracy_Cortez_UFC.png",
+    "status": "ok",
+    "crop": [
+      0.0097,
+      0,
+      0.9903,
+      1
+    ],
+    "r": "e8a93cf54307"
+  },
+  "tyrell-fortune": {
+    "src": "File:Bradley v Fortune Tournoi GPSO 2014 t135657.jpg",
+    "credit": "Marie-Lan Nguyen · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3ABradley_v_Fortune_Tournoi_GPSO_2014_t135657.jpg",
+    "status": "ok",
+    "crop": [
+      0.4992,
+      0,
+      0.5008,
+      1
+    ],
+    "r": "32614c1d407e"
+  },
+  "umar-nurmagomedov": {
+    "src": "File:UmarNurmagomedov.png",
+    "credit": "Новости ННТ · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:UmarNurmagomedov.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.9382
+    ],
+    "r": "a3b84d5247c4"
+  },
+  "valentina-shevchenko": {
+    "src": "File:Valentina Shevchenko.jpg",
+    "credit": "MMAnytt.se · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AValentina_Shevchenko.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:Valentina Shevchenko 2020.jpg",
+      "File:Valentina Shevchenko in 2016.jpg",
+      "File:Valentina Shevchenko 2014.jpg"
+    ],
+    "crop": [
+      0.0259,
+      0,
+      0.6972,
+      1
+    ],
+    "r": "d7692ba45412"
+  },
+  "vitor-petrino": {
+    "src": "File:Vitor Petrino.png",
+    "credit": "Sexto Round · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Vitor_Petrino.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      1,
+      0.8558
+    ],
+    "r": "465f8f444f37",
+    "blur": [
+      [
+        0.03,
+        0,
+        0.3,
+        0.15
+      ]
+    ]
+  },
+  "wellington-turman": {
+    "src": "File:WelingtonTurman.jpg",
+    "credit": "Celsojunior96 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AWelingtonTurman.jpg",
+    "status": "ok",
+    "crop": [
+      0.2506,
+      0,
+      0.7471,
+      1
+    ],
+    "r": "20ee2571cf73"
+  },
+  "yair-rodriguez": {
+    "src": "File:Carrera con Yair \"Pantera\" Rodríguez -i---i- (30657689682) cropped.jpg",
+    "credit": "File:Carrera con Yair \"Pantera\" Rodríguez -i---i- (30657689682).jpg: P · CC0 · https://commons.wikimedia.org/wiki/File:Carrera_con_Yair_%22Pantera%22_Rodr%C3%ADguez_-i---i-_(30657689682)_cropped.jpg",
+    "status": "ok",
+    "crop": [
+      0.028,
+      0,
+      0.882,
+      1
+    ],
+    "r": "c010fb2152ea"
+  },
+  "yousri-belgaroui": {
+    "src": "File:Yousri Belgaroui.jpg",
+    "credit": "FIGHTPRESS-TV · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AYousri_Belgaroui.jpg",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.8249,
+      1
+    ],
+    "r": "a97eaba41332",
+    "blur": [
+      [
+        0,
+        0.33,
+        0.27,
+        0.4
+      ]
+    ]
+  },
+  "zhang-weili": {
+    "src": "File:张伟丽.png",
+    "credit": "中国新闻网 · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:%E5%BC%A0%E4%BC%9F%E4%B8%BD.png",
+    "status": "ok",
+    "crop": [
+      0,
+      0,
+      0.563,
+      1
+    ],
+    "r": "7159e66bb218"
+  }
+}
