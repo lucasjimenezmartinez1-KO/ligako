@@ -1,6 +1,9 @@
 // Cartelera según Wikipedia (plantillas {{MMAevent bout|División|A|vs.|B|...}} de la sección "Fight card").
 // Los editores quitan las peleas caídas y ponen a los sustitutos a los pocos minutos de la noticia, a menudo antes que ESPN.
-// Devuelve { title, bouts: [{ division, a: [nombres], b: [nombres] }], sentences: [frases del artículo en texto plano] } o null.
+// Después del evento la sección se llama "Results". Devuelve { title, bouts: [{ division, a: [nombres], b: [nombres], note }],
+// sentences: [frases del artículo en texto plano] } o null. note = la nota de la pelea ("For the UFC Lightweight Championship.").
+// ¿La nota dice que es por un cinturón? Campeonato, interino o simbólico (BMF); no los "title eliminator".
+export const isTitleNote = (note) => /\b(championship|title)\b/i.test(note || '') && !/eliminator/i.test(note || '');
 const UA = { 'User-Agent': 'LigaKO/1.0 (fantasy MMA entre amigos; https://github.com/lucasjimenezmartinez1-KO/ligako)' };
 
 const plain = (s) => String(s || '').replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/'''?/g, '')
@@ -21,7 +24,7 @@ export async function fetchWikiCard(titles) {
     const r = await fetch(u, { headers: { ...UA, 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(15000) }).catch(() => null);
     const w = r?.ok ? (await r.json().catch(() => null))?.parse?.wikitext : null;
     if (!w) continue;
-    const sec = w.split(/\n==\s*Fight card\s*==/i)[1]?.split(/\n==[^=]/)[0];
+    const sec = w.split(/\n==\s*(?:Fight card|Results)\s*==/i)[1]?.split(/\n==[^=]/)[0];
     if (!sec) continue;
     const bouts = [];
     for (const m of sec.matchAll(/\{\{\s*MMAevent bout\s*\|([\s\S]*?)\n\}\}/gi)) {
@@ -30,7 +33,7 @@ export async function fetchWikiCard(titles) {
       const vs = cells.findIndex((x) => /^vs\.?$|^def\.?$/i.test(x));
       if (vs < 2) continue;
       const a = variants(cells[vs - 1]), b = variants(cells[vs + 1]);
-      if (a.length && b.length) bouts.push({ division: plain(cells[0]), a, b });
+      if (a.length && b.length) bouts.push({ division: plain(cells[0]), a, b, note: plain(cells.slice(vs + 2).join(' ')) });
     }
     const text = plain(w.split(/\n==\s*(See also|References)\s*==/i)[0]);
     return { title: t, bouts, sentences: text.split(/(?<=[.!?])\s+/) };

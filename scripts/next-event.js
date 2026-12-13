@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 import { expectedPoints, rawPrice, oddsProb, fightPrizes } from './pricing.js';
+import { fetchWikiCard, isTitleNote } from './wiki-card.js';
 import { cardStats } from './espn-stats.js';
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard';
@@ -99,6 +100,10 @@ export async function loadNextEvent(db, { log = console.log, day = null, dry = f
   const overrides = fs.existsSync(`data/odds-${id}.json`) ? JSON.parse(fs.readFileSync(`data/odds-${id}.json`, 'utf8')) : {};
   const kalshi = await kalshiPrices().catch(() => ({}));
   const titleLines = await wikiTitles(num ? `UFC ${num}` : espn.name).catch(() => []);
+  // Peleas por un cinturón según la nota de la pelea en la cartelera de Wikipedia (también el simbólico BMF)
+  const wcard = await fetchWikiCard([num ? `UFC ${num}` : null, espn.name]).catch(() => null);
+  const beltFight = (a, b) => !!wcard?.bouts.some((x) => isTitleNote(x.note) &&
+    ((x.a.some((n) => lastName(n) === lastName(a)) && x.b.some((n) => lastName(n) === lastName(b))) || (x.a.some((n) => lastName(n) === lastName(b)) && x.b.some((n) => lastName(n) === lastName(a)))));
   const lastName = (n) => norm(n).split(' ').pop();
   const pairKey = (a, b) => [norm(a), norm(b)].sort().join(' | ');
   const odds = Object.fromEntries(Object.entries(overrides.odds || {}).map(([k, v]) => { const [a, b] = k.split(' vs '); return [pairKey(a, b), { a: norm(a), v }]; }));
@@ -123,7 +128,7 @@ export async function loadNextEvent(db, { log = console.log, day = null, dry = f
     const slot = ord === 1 ? 'Estelar' : seg === 'main' || (!seg && ord <= 5) ? (ord === 2 ? 'Coestelar' : 'Cartelera principal')
       : seg === 'early' ? 'Primeras preliminares' : 'Preliminares';
     const k = pairKey(A.name, B.name);
-    const title = titles.has(k) || (c.notes || []).some((x) => /title/i.test(x.headline || x.text || ''))
+    const title = titles.has(k) || beltFight(A.name, B.name) || (c.notes || []).some((x) => /title/i.test(x.headline || x.text || ''))
       || titleLines.some((l) => l.includes(lastName(A.name)) && l.includes(lastName(B.name)));
     let pA = 0.5, src = 'sin cuotas';
     if (odds[k]) { const [oa, ob] = odds[k].a === norm(A.name) ? odds[k].v : [...odds[k].v].reverse(); pA = oddsProb(oa, ob); src = 'cuotas'; }

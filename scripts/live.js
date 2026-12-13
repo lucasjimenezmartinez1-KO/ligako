@@ -8,11 +8,11 @@ import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { oddsProb, fightPrizes } from './pricing.js';
 import { scoreFighter } from '../shared/scoring.js';
 import { expectedPoints, rawPrice } from './pricing.js';
-import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions } from './bonuses.js';
+import { fetchBonusLines, parseBonuses, fetchDeductionLines, parseDeductions, fetchWeightLines, parseWeightMisses } from './bonuses.js';
 import { substitute } from './substitute.js';
 import { loadNextEvent, DIV } from './next-event.js';
 import { recordsFor, espnRecords, norm as nrm } from './records.js';
-import { fetchWikiCard, saysOut } from './wiki-card.js';
+import { fetchWikiCard, saysOut, isTitleNote } from './wiki-card.js';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -314,11 +314,17 @@ async function syncRecords(fights, F, espnEv) {
   log(`Récords actualizados: ${n} de ${stale.length}`);
 }
 
+// Títulos posibles de la página de Wikipedia del evento: el de ESPN ("UFC 335: Oliveira vs. Lopes") a veces no existe y es "UFC 335"
+const wikiPages = (ev, espnEv) => [...new Set([ev.id < 1000 ? `UFC ${ev.id}` : null, ev.wiki, espnEv?.name].filter(Boolean))];
+async function wikiLines(fetcher, ev, espnEv) {
+  for (const t of wikiPages(ev, espnEv)) { const l = await fetcher(t).catch(() => []); if (l.length) return l; }
+  return [];
+}
+
 // ───────────── Bonos de la noche (Wikipedia) ─────────────
 async function syncBonuses(ev, fights, F, espnEv, extrasRows) {
   if (extrasRows.some((x) => /noche/i.test(x.label))) return;
-  let lines = await fetchBonusLines(ev.wiki || `UFC ${ev.id}`).catch(() => []);
-  if (!lines.length) lines = await fetchBonusLines(espnEv.name || '').catch(() => []);
+  const lines = await wikiLines(fetchBonusLines, ev, espnEv);
   const onCard = fights.filter((f) => f.status !== 'cancelled').flatMap((f) => [F[f.a], F[f.b]]);
   const found = parseBonuses(lines, onCard);
   const done = (re) => lines.some((l) => re.test(l) && l.replace(/^.*of the night\s*:?/i, '').trim().length > 2);
@@ -329,8 +335,8 @@ async function syncBonuses(ev, fights, F, espnEv, extrasRows) {
 }
 
 // ───────────── Puntos restados por el árbitro (Wikipedia) ─────────────
-async function syncDeductions(ev, fights, F, extrasRows) {
-  const lines = await fetchDeductionLines(ev.wiki || `UFC ${ev.id}`).catch(() => []);
+async function syncDeductions(ev, fights, F, extrasRows, espnEv) {
+  const lines = await wikiLines(fetchDeductionLines, ev, espnEv);
   if (!lines.length) return;
   const onCard = fights.filter((f) => f.status !== 'cancelled').flatMap((f) => [F[f.a], F[f.b]]);
   const found = parseDeductions(lines, onCard).filter((d) => !extrasRows.some((x) => x.fighter_id === d.fighter_id && /restado/.test(x.label)));
@@ -338,6 +344,37 @@ async function syncDeductions(ev, fights, F, extrasRows) {
   log(`Puntos restados: ${found.map((d) => `${F[d.fighter_id].name} (${d.pts})`).join(', ')}`);
   if (!DRY) await q(db.from('event_extras').insert(found.map((d) => ({ event_id: ev.id, ...d }))));
   found.forEach((d) => extrasRows.push(d));
+}
+
+// ───────────── No dar el peso (Wikipedia): −10 ─────────────
+async function syncWeight(ev, fights, F, extrasRows, espnEv) {
+  const lines = await wikiLines(fetchWeightLines, ev, espnEv);
+  if (!lines.length) return;
+  const onCard = fights.filter((f) => f.status !== 'cancelled').flatMap((f) => [F[f.a], F[f.b]]);
+  const found = parseWeightMisses(lines, onCard, ev.id < 1000 ? ev.id : null).filter((d) => !extrasRows.some((x) => x.fighter_id === d.fighter_id && /peso/i.test(x.label)));
+  if (!found.length) return;
+  log(`No dan el peso: ${found.map((d) => F[d.fighter_id].name).join(', ')}`);
+  if (!DRY) await q(db.from('event_extras').insert(found.map((d) => ({ event_id: ev.id, ...d }))));
+  found.forEach((d) => extrasRows.push(d));
+}
+
+// ───────────── Peleas por un cinturón (nota de la pelea en Wikipedia) ─────────────
+// Campeonato, interino o simbólico (BMF): cuentan como pelea por el título (multiplicador y bonus por ganarla).
+// Solo se marcan (nunca se desmarcan); a 5 asaltos si aún no se ha disputado.
+async function syncTitles(ev, fights, F, espnEv) {
+  const todo = fights.filter((f) => !f.title && f.status !== 'cancelled');
+  if (!todo.length) return;
+  const card = await fetchWikiCard(wikiPages(ev, espnEv)).catch(() => null);
+  if (!card) return;
+  const has = (names, id) => names.some((n) => same(n, F[id].name));
+  for (const f of todo) {
+    const b = card.bouts.find((x) => (has(x.a, f.a) && has(x.b, f.b)) || (has(x.a, f.b) && has(x.b, f.a)));
+    if (!b || !isTitleNote(b.note)) continue;
+    const ch = { title: true, ...(f.status === 'scheduled' ? { rounds: 5 } : {}) };
+    log(`${F[f.a].name} vs ${F[f.b].name}: pelea por un cinturón según Wikipedia («${b.note.replace(/^.*?(For the)/i, '$1')}»)`);
+    if (!DRY) await q(db.from('fights').update(ch).eq('id', f.id));
+    Object.assign(f, ch);
+  }
 }
 
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
@@ -409,16 +446,19 @@ async function main() {
     await syncSlots(ev, fights, F, espnEv).catch((e) => log('Partes de la cartelera: ' + e.message));
     await syncTimes(ev, espnEv, day).catch((e) => log('Horario: ' + e.message));
     await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));
+    await syncTitles(ev, fights, F, espnEv).catch((e) => log('Cinturones: ' + e.message));
     await syncRecords(fights, F, espnEv);
     if (process.env.FORCE !== '1' && Date.now() < start - 30 * 60e3) { console.log(`Evento ${ev.id}: cartelera revisada, aún no ha empezado`); return; }
   } else {
     await syncSlots(ev, fights, F, espnEv).catch((e) => log('Partes de la cartelera: ' + e.message));   // solo peleas sin empezar
     await syncWiki(ev, fights, F).catch((e) => log('Wikipedia: ' + e.message));   // peleas que se caen con el evento empezado
+    await syncTitles(ev, fights, F, espnEv).catch((e) => log('Cinturones: ' + e.message));
   }
 
   const anyDone = (espnEv.competitions || []).some((c) => c.status?.type?.completed);
   if (anyDone) await syncBonuses(ev, fights, F, espnEv, extrasRows);
-  if (anyDone) await syncDeductions(ev, fights, F, extrasRows);
+  if (anyDone) await syncDeductions(ev, fights, F, extrasRows, espnEv);
+  await syncWeight(ev, fights, F, extrasRows, espnEv).catch((e) => log('Peso: ' + e.message));
   const extras = {};
   extrasRows.forEach((x) => (extras[x.fighter_id] = extras[x.fighter_id] || []).push([x.label, Number(x.pts)]));
   const preRank = Object.fromEntries(Object.values(F).map((f) => [f.id, f.rank]));
