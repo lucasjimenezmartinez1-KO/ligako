@@ -24,16 +24,20 @@
     "r": "933c89440c4e"
   },
   "aiemann-zahabi": {
-    "src": "File:Aiemann Zahabi.png",
-    "credit": "MM-eh · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Aiemann_Zahabi.png",
-    "status": "ok",
+    "src": "File:UFC Freedom 250 Press Conference (9747954)(cropped).jpg",
+    "credit": "U.S. Army photo by Sgt. 1st Class Brittany Primavera · Public domain · https://commons.wikimedia.org/wiki/File%3AUFC_Freedom_250_Press_Conference_(9747954)(cropped).jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [
+      "File:Aiemann Zahabi.png"
+    ],
     "crop": [
-      0.022,
+      0.0225,
       0,
-      0.8899,
+      0.9775,
       1
     ],
-    "r": "0ea2139b024c"
+    "r": "34ea817d3070"
   },
   "aleksandar-rakic": {
     "src": "File:Aleksandar Rakic.jpg",
@@ -938,16 +942,21 @@
     ]
   },
   "jiri-prochazka": {
-    "src": "File:JiriProchazka2022.png",
-    "credit": "Show Jana Krause · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:JiriProchazka2022.png",
-    "status": "ok",
+    "src": "File:Jiří \"Denisa\" Procházka 2020 07 Strahov Praha.jpg",
+    "credit": "JP#BJP · CC0 · https://commons.wikimedia.org/wiki/File%3AJi%C5%99%C3%AD_%22Denisa%22_Proch%C3%A1zka_2020_07_Strahov_Praha.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:JiriProchazka2022.png",
+      "File:JiriProchazkaBelt2022.png"
+    ],
     "crop": [
+      0.0352,
       0,
-      0,
-      0.9788,
+      0.9648,
       1
     ],
-    "r": "0d1c1e7bf38e"
+    "r": "f90d80b42be2"
   },
   "joe-pyfer": {
     "src": "File:JoePyfer.jpg",
@@ -982,16 +991,20 @@
     ]
   },
   "josh-hokit": {
-    "src": "File:UFC Freedom 250 Press Conference (9747953) (cropped).jpg",
-    "credit": "U.S. Army photo by Sgt. 1st Class Brittany Primavera · Public domain · https://commons.wikimedia.org/wiki/File:UFC_Freedom_250_Press_Conference_(9747953)_(cropped).jpg",
-    "status": "ok",
+    "src": "File:JoshHokit.jpg",
+    "credit": "Autor desconocido · CC BY 4.0 · https://commons.wikimedia.org/wiki/File%3AJoshHokit.jpg",
+    "status": "review",
+    "from": "Commons (de la persona)",
+    "alts": [
+      "File:UFC Freedom 250 Press Conference (9747953) (cropped).jpg"
+    ],
     "crop": [
       0,
       0,
-      1,
-      0.8629
+      0.9307,
+      1
     ],
-    "r": "0f90ca7681e5"
+    "r": "40c52392d4a0"
   },
   "joshua-van": {
     "src": "File:Joshua Van 1.png",
