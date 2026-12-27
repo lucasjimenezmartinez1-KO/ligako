@@ -688,6 +688,20 @@
     ],
     "r": "54ef36f5e255"
   },
+  "geoff-neal": {
+    "src": "File:Geoff Neal at UFC 228.jpg",
+    "credit": "MMAnytt · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AGeoff_Neal_at_UFC_228.jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [],
+    "crop": [
+      0.0783,
+      0,
+      0.9065,
+      1
+    ],
+    "r": "8599efb37271"
+  },
   "gillian-robertson": {
     "src": "File:Gillian Robertson.png",
     "credit": "MM-eh · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Gillian_Robertson.png",
@@ -1117,6 +1131,20 @@
         0.08
       ]
     ]
+  },
+  "karolina-kowalkiewicz": {
+    "src": "File:Karolina Kowalkiewicz ważenie KSW 30.jpg",
+    "credit": "Roger Gor · CC BY 3.0 · https://commons.wikimedia.org/wiki/File%3AKarolina_Kowalkiewicz_wa%C5%BCenie_KSW_30.jpg",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [],
+    "crop": [
+      0.0797,
+      0,
+      0.7156,
+      1
+    ],
+    "r": "d365efc1ef90"
   },
   "kayla-harrison": {
     "src": "File:Kayla Harrison Rio 2016b.jpg",
@@ -1818,6 +1846,20 @@
       ]
     ]
   },
+  "roberto-soldic": {
+    "src": "File:Roberto Soldić.png",
+    "credit": "PIXSELL · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3ARoberto_Soldi%C4%87.png",
+    "status": "review",
+    "from": "Wikidata",
+    "alts": [],
+    "crop": [
+      0,
+      0,
+      0.4219,
+      1
+    ],
+    "r": "2608b9d2c841"
+  },
   "rose-namajunas": {
     "src": "File:Rose Namajunas.jpg",
     "credit": "Andy Grahn · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Rose_Namajunas.jpg",
@@ -1958,7 +2000,7 @@
       1,
       0.959
     ],
-    "r": "bf8b91993004"
+    "r": "3642f52d7ea4"
   },
   "tallison-teixeira": {
     "src": "File:Tallison Teixeira 2025.jpg",
@@ -2092,7 +2134,7 @@
       0.882,
       1
     ],
-    "r": "c010fb2152ea"
+    "r": "9d6211a7d05a"
   },
   "yousri-belgaroui": {
     "src": "File:Yousri Belgaroui.jpg",
