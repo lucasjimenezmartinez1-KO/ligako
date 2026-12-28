@@ -96,21 +96,21 @@
     "r": "1f6ea9b00e18"
   },
   "alexander-volkanovski": {
-    "src": "File:Alexander Volkanovski in 2021.jpg",
-    "credit": "NAPARAZZI · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File%3AAlexander_Volkanovski_in_2021.jpg",
+    "src": "File:Alexander Volkanovski at Walter Reed 2026.jpeg",
+    "credit": "Ricardo Reyes-Guevara (Ricardo J. Reyes), Walter Reed National Military Medical Center · Public domain · https://commons.wikimedia.org/wiki/File%3AAlexander_Volkanovski_at_Walter_Reed_2026.jpeg",
     "status": "review",
     "from": "Commons (de la persona)",
     "alts": [
-      "File:Alexander Volkanovski at UFC 232.jpg",
-      "File:Alex Volkanovski.jpg"
+      "File:Alexander Volkanovski in 2021.jpg",
+      "File:Alexander Volkanovski at UFC 232.jpg"
     ],
     "crop": [
       0,
       0,
-      0.868,
+      0.807,
       1
     ],
-    "r": "c198e08da216"
+    "r": "23956eb7de88"
   },
   "alexander-volkov": {
     "src": "File:Alexander Volkov in M-1 (cropped).jpg",
